@@ -1,8 +1,8 @@
-import { Brain, Bot, ShieldCheck, Hand, Sparkles, Compass } from "lucide-react";
+import { BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import { featuredProjects, researchInterests } from "../data/profile";
 
-const interestIcons = [Brain, Bot, ShieldCheck, Hand, Sparkles, Compass];
+const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
 export default function Research() {
   return (

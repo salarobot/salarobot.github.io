@@ -1,6 +1,6 @@
 export const profile = {
   name: "Salar Mokhtari Laleh",
-  tagline: "Reinforcement Learning and Deep RL · Humanoid & Mobile Robotics · Embodied AI",
+  tagline: "M.Sc. Student · RL, Deep RL & Robotics",
   location: "Taipei, Taiwan",
   phone: "+886 (921) 110-193",
   email: "salarmokhtari0@gmail.com",
@@ -10,17 +10,13 @@ export const profile = {
   cvPath: "/cv/Resume_Salar_Mokhtari_Laleh.pdf",
   photo: "/images/photo.jpg",
   summary:
-    "M.Sc. researcher in Electrical Engineering at National Taiwan Normal University (Educational Robotics Center), focusing on reinforcement learning for humanoid and mobile robots. Also a Research Assistant at Academia Sinica, working with the SO-101 robotic arm. Experience spans physics simulation, robot modeling, reward design, policy training, and evaluation, complemented by computer vision, NLP, transformer models, and industrial inspection. Research interests include robust robot learning, bimanual manipulation, and sim-to-real transfer.",
+    "I am a Master's student in Electrical Engineering at National Taiwan Normal University (NTNU), where I am a member of the Educational Robotics Center (ERC) Lab. Under the supervision of Dr. Saeed Saeedvand, I research Reinforcement Learning and Deep Reinforcement Learning for humanoid robotics. Before that, I completed my B.Sc. in Computer Engineering at the University of Tabriz, where I also worked on industrial AI projects such as Automated Optical Inspection. I enjoy teaching, sharing knowledge, and building intelligent systems that interact with the real world.",
+  seekingPhd: "Actively seeking PhD opportunities in Reinforcement Learning, humanoid robotics, and embodied AI.",
   status: {
-    label: "Current appointment",
-    title: "Research Assistant",
-    org: "Academia Sinica — SO-101 Robotic Arm",
+    label: "Current position",
+    title: "Graduate Researcher — Deep RL for Humanoid Robotics",
+    org: "Educational Robotics Center (ERC), NTNU",
   },
-  stats: [
-    { num: "29", label: "DoF Humanoid" },
-    { num: "13", label: "Term Reward" },
-    { num: "20 Hz", label: "Control Loop" },
-  ],
 };
 
 export const socials = [
@@ -33,12 +29,20 @@ export const socials = [
 ];
 
 export const researchInterests = [
-  { title: "Robot Learning & Deep RL", desc: "Policy optimization, reward design, and curriculum learning for continuous control." },
-  { title: "Humanoid Locomotion & Control", desc: "Learning stable locomotion and recovery from disturbance on high-DoF humanoids." },
-  { title: "Robust Sim-to-Real Transfer", desc: "Dynamics randomization, mass/friction variation, and sensor-noise robustness." },
-  { title: "Manipulation & Bimanual Skills", desc: "Coordinated dual-arm control for industrial object manipulation." },
-  { title: "Embodied AI & World Models", desc: "Research interests in physically grounded representations and planning." },
-  { title: "SLAM & Autonomous Navigation", desc: "Mapping, localization, path planning, and closed-loop control." },
+  { title: "Robot Learning & Deep RL", desc: "Designing reward functions and curricula that turn raw physics simulation into stable, transferable control policies." },
+  { title: "Humanoid Locomotion & Control", desc: "Teaching high-DoF humanoids to walk, balance, and recover from pushes without falling apart." },
+  { title: "Robust Sim-to-Real Transfer", desc: "Closing the reality gap with domain randomization across mass, friction, disturbances, and sensor noise." },
+  { title: "Manipulation & Bimanual Skills", desc: "Coordinating two arms to reorient, flip, and handle objects the way an industrial worker would." },
+  { title: "Embodied AI & World Models", desc: "Exploring representations that let agents reason about physics, not just react to pixels." },
+  { title: "SLAM & Autonomous Navigation", desc: "Mapping, localizing, and planning paths for robots that have to find their own way around." },
+];
+
+export const robots = [
+  { name: "Unitree G1", image: "/images/unitree-g1.jpeg", note: "Humanoid bimanual manipulation & whole-body control" },
+  { name: "ROBOTIS THORMANG3", image: "/images/thormang3.webp", note: "29-DoF humanoid locomotion & push recovery" },
+  { name: "Diablo", image: "/images/diablo.webp", note: "Wheeled-legged mobile robot" },
+  { name: "ROBOTIS OP3", image: "/images/op3.jpeg", note: "Small-scale humanoid for RL & control research" },
+  { name: "SO-101", image: "/images/so101.jpeg", note: "Robotic arm for manipulation research" },
 ];
 
 export const education = [
@@ -63,15 +67,8 @@ export const education = [
 
 export const experience = [
   {
-    role: "Research Assistant — SO-101 Robotic Arm",
-    org: "Academia Sinica, Taipei, Taiwan",
-    date: "Present",
-    current: true,
-    details: ["Contribute to robotics research involving the SO-101 robot arm."],
-  },
-  {
-    role: "Graduate Researcher — Robot Learning",
-    org: "Educational Robotics Center, National Taiwan Normal University, Taipei, Taiwan",
+    role: "Graduate Researcher — Deep Reinforcement Learning for Humanoid Robotics",
+    org: "Educational Robotics Center (ERC), National Taiwan Normal University, Taipei, Taiwan",
     date: "Jan 2025 – Present",
     current: true,
     details: [
@@ -151,12 +148,38 @@ export const tests = [
   "University of Michigan — Python Data Structures; Programming for Everybody. UC Santa Cruz — C for Everyone.",
 ];
 
-export const languages = "English (fluent); Azerbaijani and Persian/Farsi (native); Turkish (fluent).";
+// flag: "lion-sun" renders the custom historic Iranian Lion-and-Sun emblem;
+// anything else is treated as a literal emoji flag.
+export const languages = [
+  { name: "English", level: "Fluent", flag: "🇬🇧" },
+  { name: "Azerbaijani", level: "Native", flag: "🇦🇿" },
+  { name: "Persian / Farsi", level: "Native", flag: "lion-sun" },
+  { name: "Turkish", level: "Fluent", flag: "🇹🇷" },
+];
 
 export const service = [
   "Reviewer, ICIDST 2026 (International Conference on Intelligent Digital Systems and Sustainable Technology).",
   "Computer Engineering Association, University of Tabriz (2021–2022).",
   "Logisia Magazine (2020–2021).",
+];
+
+export const references = [
+  {
+    name: "Prof. Hansjoerg (Jacky) Baltes",
+    title: "Professor",
+    dept: "Department of Electrical Engineering",
+    org: "National Taiwan Normal University",
+    email: "jacky.baltes@ntnu.edu.tw",
+    phone: "+886 (2) 7734-3624",
+  },
+  {
+    name: "Prof. Saeed Saeedvand",
+    title: "Assistant Professor",
+    dept: "Educational Robotics Center (ERC)",
+    org: "National Taiwan Normal University",
+    email: "saeedvand@ntnu.edu.tw",
+    phone: "+886-2-7749-3541",
+  },
 ];
 
 // Featured / selected research projects — matched to repos on GitHub by slug where available.
@@ -168,14 +191,6 @@ export const featuredProjects = [
     tagline: "Learning · Humanoid",
     desc: "RL pipeline for a 29-DoF humanoid comparing on-policy PPO with off-policy SAC. Corrected inertial parameters, built an automated stand-hold validator, and engineered a 13-term reward for locomotion and push recovery with domain randomization.",
     tags: ["MuJoCo", "Stable-Baselines3", "PPO", "SAC"],
-  },
-  {
-    slug: null,
-    owner: "salarrobot",
-    title: "Dual-Arm Humanoid Manipulation",
-    tagline: "Manipulation Research",
-    desc: "Curriculum-based deep reinforcement learning for industrial multi-object reorientation and flipping with a dual-arm humanoid robot.",
-    tags: ["Dual-arm", "Curriculum RL", "Reward Design"],
   },
   {
     slug: "AMRN",

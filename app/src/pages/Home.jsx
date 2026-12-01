@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 import {
-  Brain, Bot, ShieldCheck, Hand, Sparkles, Compass,
-  Cpu, Timer, Activity, ArrowRight, ArrowUpRight, Download, Github,
+  BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map,
+  GraduationCap, ArrowRight, ArrowUpRight, Download, Github,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
-import { profile, researchInterests, featuredProjects } from "../data/profile";
+import { profile, researchInterests, featuredProjects, robots } from "../data/profile";
 
-const interestIcons = [Brain, Bot, ShieldCheck, Hand, Sparkles, Compass];
-const statIcons = [Cpu, Activity, Timer];
+const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
 export default function Home() {
   return (
@@ -21,9 +20,17 @@ export default function Home() {
               <span className="eyebrow">Embodied AI</span>
             </div>
             <h1>
-              Teaching machines to <em>move &amp; think.</em>
+              Researching machines that <em>learn to move.</em>
             </h1>
             <p className="hero-sub">{profile.summary}</p>
+
+            <div className="float-badge" style={{ position: "static", display: "inline-flex", marginTop: 22 }}>
+              <span className="ic"><GraduationCap size={16} strokeWidth={1.6} /></span>
+              <div>
+                <div className="tt">Looking ahead</div>
+                <div className="tv">{profile.seekingPhd}</div>
+              </div>
+            </div>
 
             <div className="hero-actions">
               <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">
@@ -35,19 +42,6 @@ export default function Home() {
               <a className="btn btn-outline-dark" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
                 <Github size={15} strokeWidth={1.8} /> GitHub
               </a>
-            </div>
-
-            <div className="hero-stats">
-              {profile.stats.map((s, i) => {
-                const Icon = statIcons[i % statIcons.length];
-                return (
-                  <div className="stat" key={s.label}>
-                    <Icon size={15} strokeWidth={1.6} color="var(--navy)" style={{ marginBottom: 8 }} />
-                    <div className="num">{s.num}</div>
-                    <div className="label">{s.label}</div>
-                  </div>
-                );
-              })}
             </div>
           </div>
 
@@ -62,14 +56,14 @@ export default function Home() {
               <span className="ic"><Bot size={15} strokeWidth={1.6} /></span>
               <div>
                 <div className="tt">Status</div>
-                <div className="tv">{profile.status.title}</div>
+                <div className="tv">Graduate Researcher</div>
               </div>
             </div>
             <div className="float-badge badge-bottom-right">
-              <span className="ic"><Cpu size={15} strokeWidth={1.6} /></span>
+              <span className="ic"><GraduationCap size={15} strokeWidth={1.6} /></span>
               <div>
-                <div className="tt">Based in</div>
-                <div className="tv">{profile.location}</div>
+                <div className="tt">Program</div>
+                <div className="tv">M.Sc. · NTNU, ERC</div>
               </div>
             </div>
           </div>
@@ -95,6 +89,30 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />In the lab</div>
+              <h2 className="section-title">Robots I work with</h2>
+            </div>
+          </div>
+          <div className="grid-robots">
+            {robots.map((r) => (
+              <div className="card robot-card" key={r.name}>
+                <div className="robot-photo">
+                  <img src={r.image} alt={r.name} />
+                </div>
+                <div className="robot-body">
+                  <h4>{r.name}</h4>
+                  <p>{r.note}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -131,7 +149,7 @@ export default function Home() {
               <div>
                 <h2 style={{ fontSize: 28 }}>Let's build something.</h2>
                 <p style={{ marginTop: 12, maxWidth: "50ch" }}>
-                  I welcome conversations about robot learning, humanoid control, and sim-to-real transfer.
+                  I welcome conversations about robot learning, humanoid control, sim-to-real transfer, and PhD opportunities.
                 </p>
               </div>
               <div className="contact-links">

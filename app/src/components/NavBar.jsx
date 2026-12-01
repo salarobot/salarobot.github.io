@@ -21,8 +21,8 @@ export default function NavBar() {
             <Logo size={19} strokeWidth={1.7} />
           </span>
           <span className="brand-text">
-            <div className="name">Salar Mokhtari Laleh</div>
-            <div className="role">Robotics &amp; RL Researcher</div>
+            <div className="name">{profile.name}</div>
+            <div className="role">{profile.tagline}</div>
           </span>
         </NavLink>
         <nav className="nav-links">

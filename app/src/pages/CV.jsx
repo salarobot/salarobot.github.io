@@ -1,4 +1,4 @@
-import { Download, Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award } from "lucide-react";
+import { Download, Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award, Mail, Phone, UserRound } from "lucide-react";
 import {
   profile,
   education,
@@ -8,7 +8,9 @@ import {
   additionalProjects,
   tests,
   languages,
+  references,
 } from "../data/profile";
+import FlagChip from "../components/FlagChip";
 
 const skillIcons = [Code2, BrainCircuit, Target, Bot, Compass, Wrench];
 
@@ -167,8 +169,48 @@ export default function CV() {
               <h4 style={{ fontSize: 15, marginBottom: 14, display: "flex", alignItems: "center", gap: 10 }}>
                 <LangIcon size={15} strokeWidth={1.6} color="var(--navy)" /> Languages
               </h4>
-              <p style={{ fontSize: 13.8, color: "var(--ink-soft)" }}>{languages}</p>
+              <ul>
+                {languages.map((l) => (
+                  <li key={l.name} style={{ display: "flex", alignItems: "center", gap: 12, padding: "9px 0", borderBottom: "1px solid var(--border)" }}>
+                    <FlagChip flag={l.flag} size={18} />
+                    <span style={{ fontSize: 13.8, fontWeight: 600, textAlign: "left" }}>{l.name}</span>
+                    <span style={{ fontSize: 12.5, color: "var(--muted)", marginLeft: "auto", fontFamily: "var(--mono)" }}>{l.level}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />Recommendations</div>
+              <h2 className="section-title">References</h2>
+            </div>
+          </div>
+          <div className="grid-2">
+            {references.map((r) => (
+              <div className="card interest-card" key={r.name}>
+                <div className="icon-wrap"><UserRound size={18} strokeWidth={1.6} /></div>
+                <h4>{r.name}</h4>
+                <p style={{ marginTop: 6, textAlign: "left" }}>
+                  {r.title}<br />
+                  {r.dept}<br />
+                  {r.org}
+                </p>
+                <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+                  <a className="icon-btn" href={`mailto:${r.email}`} title={r.email}>
+                    <Mail size={15} strokeWidth={1.6} />
+                  </a>
+                  <a className="icon-btn" href={`tel:${r.phone.replace(/[^+\d]/g, "")}`} title={r.phone}>
+                    <Phone size={15} strokeWidth={1.6} />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
