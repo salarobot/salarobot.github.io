@@ -21,7 +21,6 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <div className="mesh-bg" aria-hidden="true" />
       <NavBar />
       <Routes>
         <Route path="/" element={<Home />} />
