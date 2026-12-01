@@ -146,8 +146,8 @@ export default function Home() {
             </div>
             <Link className="section-link" to="/videos">All videos <ArrowUpRight size={14} strokeWidth={1.8} /></Link>
           </div>
-          <div className="video-featured">
-            {videos.slice(0, 1).map((v) => (
+          <div className="grid-3">
+            {videos.slice(0, 3).map((v) => (
               <div className="card video-card" key={v.id}>
                 <div className="video-frame">
                   <iframe

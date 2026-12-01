@@ -22,6 +22,7 @@ export const profile = {
 export const socials = [
   { key: "linkedin", icon: "linkedin", label: "LinkedIn", value: "salar-mokhtari-laleh", href: "https://www.linkedin.com/in/salar-mokhtari-laleh" },
   { key: "youtube", icon: "youtube", label: "YouTube", value: "@salarmokhtariL", href: "https://www.youtube.com/@salarmokhtariL" },
+  { key: "discord", icon: "discord", label: "Discord", value: "salar_mokhtari3886", href: null },
   { key: "email", icon: "mail", label: "Email", value: "salarmokhtari0@gmail.com", href: "mailto:salarmokhtari0@gmail.com" },
   { key: "phone", icon: "phone", label: "Phone", value: "+886 (921) 110-193", href: "tel:+886921110193" },
   { key: "location", icon: "map-pin", label: "Location", value: "Taipei, Taiwan", href: null },
@@ -194,6 +195,7 @@ export const references = [
     org: "National Taiwan Normal University",
     email: "jacky.baltes@ntnu.edu.tw",
     phone: "+886 (2) 7734-3624",
+    photo: "/images/prof-baltes.jpg",
   },
   {
     name: "Prof. Saeed Saeedvand",
@@ -202,6 +204,7 @@ export const references = [
     org: "National Taiwan Normal University",
     email: "saeedvand@ntnu.edu.tw",
     phone: "+886-2-7749-3541",
+    photo: "/images/prof-saeedvand.jpg",
   },
 ];
 

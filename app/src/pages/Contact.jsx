@@ -1,7 +1,33 @@
-import { Send, Globe, Github } from "lucide-react";
+import { useState } from "react";
+import { Send, Globe, Github, Check } from "lucide-react";
 import { profile, socials } from "../data/profile";
 import { socialIconMap } from "../components/icons";
 import GithubPicker from "../components/GithubPicker";
+
+function CopyPill({ s }) {
+  const [copied, setCopied] = useState(false);
+  const Icon = copied ? Check : socialIconMap[s.icon];
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(s.value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // clipboard unavailable; no-op
+    }
+  };
+
+  return (
+    <button type="button" className="social-pill" onClick={copy} title="Click to copy">
+      <span className="sp-ic"><Icon size={15} strokeWidth={1.6} /></span>
+      <span>
+        <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.label}</div>
+        <div>{copied ? "Copied!" : s.value}</div>
+      </span>
+    </button>
+  );
+}
 
 export default function Contact() {
   return (
@@ -30,23 +56,15 @@ export default function Contact() {
               </GithubPicker>
               {socials.map((s) => {
                 const Icon = socialIconMap[s.icon];
-                const content = (
-                  <>
+                if (!s.href) return <CopyPill key={s.key} s={s} />;
+                return (
+                  <a key={s.key} className="social-pill" href={s.href} target="_blank" rel="noreferrer">
                     <span className="sp-ic"><Icon size={15} strokeWidth={1.6} /></span>
                     <span>
                       <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.label}</div>
                       <div>{s.value}</div>
                     </span>
-                  </>
-                );
-                return s.href ? (
-                  <a key={s.key} className="social-pill" href={s.href} target="_blank" rel="noreferrer">
-                    {content}
                   </a>
-                ) : (
-                  <div key={s.key} className="social-pill" style={{ cursor: "default" }}>
-                    {content}
-                  </div>
                 );
               })}
             </div>

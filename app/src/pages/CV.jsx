@@ -194,7 +194,11 @@ export default function CV() {
           <div className="grid-2">
             {references.map((r) => (
               <div className="card interest-card" key={r.name}>
-                <div className="icon-wrap"><UserRound size={18} strokeWidth={1.6} /></div>
+                {r.photo ? (
+                  <img src={r.photo} alt={r.name} className="ref-photo" />
+                ) : (
+                  <div className="icon-wrap"><UserRound size={18} strokeWidth={1.6} /></div>
+                )}
                 <h4>{r.name}</h4>
                 <p style={{ marginTop: 6, textAlign: "left" }}>
                   {r.title}<br />
