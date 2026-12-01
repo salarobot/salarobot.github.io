@@ -1,14 +1,21 @@
+import { Brain, Bot, ShieldCheck, Hand, Sparkles, Compass } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
-import { featuredProjects, researchInterests, profile } from "../data/profile";
+import { featuredProjects, researchInterests } from "../data/profile";
+
+const interestIcons = [Brain, Bot, ShieldCheck, Hand, Sparkles, Compass];
 
 export default function Research() {
   return (
     <div>
       <section className="page-hero">
         <div className="container">
-          <div className="section-kicker" style={{ color: "var(--teal-400)" }}>Research</div>
-          <h1>Selected research &amp; thesis work</h1>
-          <p>{profile.thesis}</p>
+          <div className="section-kicker"><span className="dash" />Research</div>
+          <h1>Where learning meets control</h1>
+          <p>
+            I build reinforcement-learning systems for humanoid and mobile robots —
+            from reward design and curriculum learning to sim-to-real transfer and
+            dual-arm manipulation.
+          </p>
         </div>
       </section>
 
@@ -16,18 +23,21 @@ export default function Research() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-kicker">Focus areas</div>
+              <div className="section-kicker"><span className="dash" />Focus areas</div>
               <h2 className="section-title">Research interests</h2>
             </div>
           </div>
           <div className="grid-3">
-            {researchInterests.map((r, i) => (
-              <div className="card interest-card" key={r.title}>
-                <div className="idx">{String(i + 1).padStart(2, "0")}</div>
-                <h4>{r.title}</h4>
-                <p>{r.desc}</p>
-              </div>
-            ))}
+            {researchInterests.map((r, i) => {
+              const Icon = interestIcons[i % interestIcons.length];
+              return (
+                <div className="card interest-card" key={r.title}>
+                  <div className="icon-wrap"><Icon size={20} strokeWidth={2} /></div>
+                  <h4>{r.title}</h4>
+                  <p>{r.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -36,7 +46,7 @@ export default function Research() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-kicker">Projects</div>
+              <div className="section-kicker"><span className="dash" />Projects</div>
               <h2 className="section-title">Selected research projects</h2>
             </div>
           </div>

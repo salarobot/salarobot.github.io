@@ -11,8 +11,6 @@ export const profile = {
   photo: "/images/photo.jpg",
   summary:
     "M.Sc. researcher in Electrical Engineering at National Taiwan Normal University (Educational Robotics Center), focusing on reinforcement learning for humanoid and mobile robots. Also a Research Assistant at Academia Sinica, working with the SO-101 robotic arm. Experience spans physics simulation, robot modeling, reward design, policy training, and evaluation, complemented by computer vision, NLP, transformer models, and industrial inspection. Research interests include robust robot learning, bimanual manipulation, and sim-to-real transfer.",
-  thesis:
-    "A Novel DRL Algorithm for Industrial Multi-Object Reorientation and Flipping with a Dual-Arm Humanoid Robot.",
   status: {
     label: "Current appointment",
     title: "Research Assistant",
@@ -24,6 +22,15 @@ export const profile = {
     { num: "20 Hz", label: "Control Loop" },
   ],
 };
+
+export const socials = [
+  { key: "github-salarrobot", icon: "github", label: "GitHub", value: "@salarrobot", href: "https://github.com/salarrobot" },
+  { key: "github-salarobot", icon: "github", label: "GitHub", value: "@salarobot", href: "https://github.com/salarobot" },
+  { key: "linkedin", icon: "linkedin", label: "LinkedIn", value: "salar-mokhtari-laleh", href: "https://www.linkedin.com/in/salar-mokhtari-laleh" },
+  { key: "email", icon: "mail", label: "Email", value: "salarmokhtari0@gmail.com", href: "mailto:salarmokhtari0@gmail.com" },
+  { key: "phone", icon: "phone", label: "Phone", value: "+886 (921) 110-193", href: "tel:+886921110193" },
+  { key: "location", icon: "map-pin", label: "Location", value: "Taipei, Taiwan", href: null },
+];
 
 export const researchInterests = [
   { title: "Robot Learning & Deep RL", desc: "Policy optimization, reward design, and curriculum learning for continuous control." },
@@ -41,7 +48,6 @@ export const education = [
     date: "2025 – Present",
     details: [
       "Supervisor: Dr. Saeed Saeedvand",
-      "Thesis: A Novel DRL Algorithm for Industrial Multi-Object Reorientation and Flipping with a Dual-Arm Humanoid Robot.",
       "Selected coursework: Reinforcement Learning, Deep Learning, Generative AI, Machine Learning, SLAM, and Evolutionary Computation.",
     ],
   },
@@ -167,8 +173,8 @@ export const featuredProjects = [
     slug: null,
     owner: "salarrobot",
     title: "Dual-Arm Humanoid Manipulation",
-    tagline: "Thesis Research",
-    desc: "Curriculum-based DRL for industrial multi-object reorientation and flipping with a dual-arm humanoid robot — the subject of my M.Sc. thesis.",
+    tagline: "Manipulation Research",
+    desc: "Curriculum-based deep reinforcement learning for industrial multi-object reorientation and flipping with a dual-arm humanoid robot.",
     tags: ["Dual-arm", "Curriculum RL", "Reward Design"],
   },
   {

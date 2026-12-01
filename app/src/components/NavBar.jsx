@@ -1,13 +1,14 @@
 import { NavLink } from "react-router-dom";
+import { Bot, Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, ArrowDown } from "lucide-react";
 import { profile } from "../data/profile";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/research", label: "Research" },
-  { to: "/projects", label: "Projects" },
-  { to: "/publications", label: "Publications" },
-  { to: "/cv", label: "CV" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", icon: HomeIcon },
+  { to: "/research", label: "Research", icon: FlaskConical },
+  { to: "/projects", label: "Projects", icon: FolderGit2 },
+  { to: "/publications", label: "Publications", icon: BookOpen },
+  { to: "/cv", label: "CV", icon: FileText },
+  { to: "/contact", label: "Contact", icon: Mail },
 ];
 
 export default function NavBar() {
@@ -15,7 +16,9 @@ export default function NavBar() {
     <header className="site-header">
       <div className="nav-inner">
         <NavLink to="/" className="brand">
-          <span className="brand-mark">SM</span>
+          <span className="brand-mark">
+            <Bot size={20} strokeWidth={2.4} />
+          </span>
           <span className="brand-text">
             <div className="name">Salar Mokhtari Laleh</div>
             <div className="role">Robotics &amp; RL Researcher</div>
@@ -29,6 +32,7 @@ export default function NavBar() {
               end={l.to === "/"}
               className={({ isActive }) => (isActive ? "active" : "")}
             >
+              <l.icon size={14} strokeWidth={2.2} />
               {l.label}
             </NavLink>
           ))}
@@ -36,10 +40,9 @@ export default function NavBar() {
             href={profile.cvPath}
             target="_blank"
             rel="noreferrer"
-            className="nav-cta"
-            style={{ marginLeft: 6 }}
+            className="btn nav-cta"
           >
-            Download CV ↓
+            <ArrowDown size={14} strokeWidth={2.4} /> CV
           </a>
         </nav>
       </div>

@@ -1,3 +1,4 @@
+import { Award } from "lucide-react";
 import { publications, service } from "../data/profile";
 
 export default function Publications() {
@@ -5,13 +6,13 @@ export default function Publications() {
     <div>
       <section className="page-hero">
         <div className="container">
-          <div className="section-kicker" style={{ color: "var(--teal-400)" }}>Publications</div>
+          <div className="section-kicker"><span className="dash" />Publications</div>
           <h1>Publications &amp; talks</h1>
           <p>Peer-reviewed papers, conference talks, and academic service.</p>
         </div>
       </section>
 
-      <section>
+      <section style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: 820 }}>
           {publications.map((p) => (
             <div className="pub-item" key={p.title}>
@@ -26,13 +27,14 @@ export default function Publications() {
         </div>
       </section>
 
-      <section className="section-tight" style={{ background: "var(--paper-dim)" }}>
+      <section className="section-tight">
         <div className="container" style={{ maxWidth: 820 }}>
-          <div className="section-kicker">Academic service</div>
-          <h2 className="section-title" style={{ marginBottom: 20 }}>Reviewing &amp; community</h2>
+          <div className="section-kicker"><span className="dash" />Academic service</div>
+          <h2 className="section-title" style={{ marginBottom: 24 }}>Reviewing &amp; community</h2>
           <ul>
             {service.map((s) => (
-              <li key={s} style={{ fontSize: 14.5, color: "var(--ink-soft)", padding: "10px 0", borderBottom: "1px solid var(--border)" }}>
+              <li key={s} style={{ display: "flex", gap: 12, fontSize: 14.5, color: "var(--text-dim)", padding: "14px 0", borderBottom: "1px solid var(--border)" }}>
+                <Award size={16} color="var(--cyan)" style={{ flexShrink: 0, marginTop: 2 }} />
                 {s}
               </li>
             ))}

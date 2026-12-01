@@ -1,22 +1,24 @@
-function ThumbIcon({ seed = 0 }) {
-  const icons = [
-    <path key="a" d="M12 38 L24 18 L36 38 Z M24 18 V10 M18 44h12" />,
-    <path key="b" d="M10 24h10v10H10zM28 24h10v10H28zM20 29h8" />,
-    <path key="c" d="M24 12a12 12 0 1 0 .001 0zM24 20v4l5 3" />,
-    <path key="d" d="M14 34c4-14 16-14 20 0M18 34v4h12v-4" />,
-  ];
-  return (
-    <svg width="64" height="56" viewBox="0 0 48 48" stroke="#5eead4" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      {icons[seed % icons.length]}
-    </svg>
-  );
-}
+import { Bot, Map, GitBranch, Radar, Users, LineChart, Cpu, Code2, Star, ArrowUpRight } from "lucide-react";
+
+const ICONS = [Bot, Map, Radar, Users, LineChart, GitBranch, Cpu, Code2];
+const GRADIENTS = [
+  "linear-gradient(135deg, rgba(139,92,246,0.5), rgba(34,211,238,0.15))",
+  "linear-gradient(135deg, rgba(244,114,182,0.5), rgba(251,146,60,0.15))",
+  "linear-gradient(135deg, rgba(34,211,238,0.5), rgba(139,92,246,0.15))",
+  "linear-gradient(135deg, rgba(163,230,53,0.4), rgba(34,211,238,0.15))",
+];
 
 export default function ProjectCard({ title, tagline, desc, tags = [], url, homepage, stars, seed = 0 }) {
+  const Icon = ICONS[seed % ICONS.length];
+  const grad = GRADIENTS[seed % GRADIENTS.length];
+
   return (
     <div className="card project-card">
       <div className="project-thumb">
-        <ThumbIcon seed={seed} />
+        <div style={{ position: "absolute", inset: 0, background: grad, opacity: 0.6 }} />
+        <div className="thumb-icon">
+          <Icon size={26} strokeWidth={1.8} color="#fff" />
+        </div>
       </div>
       <div className="project-body">
         {tagline && <div className="project-tagline">{tagline}</div>}
@@ -31,12 +33,14 @@ export default function ProjectCard({ title, tagline, desc, tags = [], url, home
         )}
         <div className="project-foot">
           {url ? (
-            <a href={url} target="_blank" rel="noreferrer">Code ↗</a>
+            <a href={url} target="_blank" rel="noreferrer">Code <ArrowUpRight size={14} /></a>
           ) : <span />}
           {homepage && (
-            <a href={homepage} target="_blank" rel="noreferrer">Demo ↗</a>
+            <a href={homepage} target="_blank" rel="noreferrer">Demo <ArrowUpRight size={14} /></a>
           )}
-          {typeof stars === "number" && <span className="project-stars">★ {stars}</span>}
+          {typeof stars === "number" && (
+            <span className="project-stars"><Star size={12} fill="currentColor" /> {stars}</span>
+          )}
         </div>
       </div>
     </div>

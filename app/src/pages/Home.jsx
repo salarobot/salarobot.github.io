@@ -1,12 +1,18 @@
 import { Link } from "react-router-dom";
-import BlueprintBot from "../components/BlueprintBot";
+import {
+  Brain, Bot, ShieldCheck, Hand, Sparkles, Compass,
+  Cpu, Timer, Activity, ArrowRight, ArrowUpRight, Download, Github,
+} from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import { profile, researchInterests, featuredProjects } from "../data/profile";
+
+const interestIcons = [Brain, Bot, ShieldCheck, Hand, Sparkles, Compass];
+const statIcons = [Cpu, Activity, Timer];
 
 export default function Home() {
   return (
     <div id="top">
-      <section className="hero" style={{ padding: 0 }}>
+      <section className="hero">
         <div className="hero-inner">
           <div>
             <div className="eyebrow-row">
@@ -15,74 +21,80 @@ export default function Home() {
               <span className="eyebrow">Embodied AI</span>
             </div>
             <h1>
-              Intelligence<br />in <em>motion</em>.
+              Teaching machines<br />to <span className="grad">move &amp; think.</span>
             </h1>
             <p className="hero-sub">{profile.summary}</p>
-            <p className="hero-name-tag">— {profile.name}, M.Sc. Researcher, National Taiwan Normal University</p>
 
             <div className="hero-actions">
-              <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">Download CV ↓</a>
-              <Link className="btn btn-ghost" to="/research">Research profile →</Link>
+              <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">
+                <Download size={16} /> Download CV
+              </a>
+              <Link className="btn btn-ghost" to="/research">
+                Research profile <ArrowRight size={16} />
+              </Link>
+              <a className="btn btn-outline-dark" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
+                <Github size={16} /> GitHub
+              </a>
             </div>
 
             <div className="hero-stats">
-              {profile.stats.map((s) => (
-                <div className="stat" key={s.label}>
-                  <div className="num">{s.num}</div>
-                  <div className="label">{s.label}</div>
-                </div>
-              ))}
+              {profile.stats.map((s, i) => {
+                const Icon = statIcons[i % statIcons.length];
+                return (
+                  <div className="stat" key={s.label}>
+                    <Icon size={16} color="var(--cyan)" style={{ marginBottom: 8 }} />
+                    <div className="num">{s.num}</div>
+                    <div className="label">{s.label}</div>
+                  </div>
+                );
+              })}
             </div>
+          </div>
 
-            <div className="hero-status">
-              <span className="dot" />
+          <div className="hero-portrait">
+            <div className="portrait-glow" />
+            <div className="portrait-frame">
+              <div className="portrait-frame-inner">
+                <img src={profile.photo} alt={profile.name} />
+              </div>
+            </div>
+            <div className="float-badge badge-top-left">
+              <span className="ic"><Bot size={16} /></span>
               <div>
-                <div className="t1">{profile.status.label}</div>
-                <div className="t2">{profile.status.title} · {profile.status.org}</div>
+                <div className="tt">Status</div>
+                <div className="tv">{profile.status.title}</div>
+              </div>
+            </div>
+            <div className="float-badge badge-bottom-right">
+              <span className="ic"><Cpu size={16} /></span>
+              <div>
+                <div className="tt">Based in</div>
+                <div className="tv">{profile.location}</div>
               </div>
             </div>
           </div>
-
-          <BlueprintBot />
         </div>
       </section>
 
-      <section>
-        <div className="container about-grid">
-          <div>
-            <div className="about-photo">
-              <img src={profile.photo} alt={profile.name} />
-            </div>
-            <p className="about-caption">{profile.location} · {profile.phone}</p>
-          </div>
-          <div>
-            <div className="section-kicker">About me</div>
-            <h2 className="section-title">A researcher at the intersection of learning and control</h2>
-            <p className="lede" style={{ marginTop: 18 }}>{profile.summary}</p>
-            <div className="card" style={{ marginTop: 26, padding: "18px 22px" }}>
-              <div className="project-tagline">Master's Thesis</div>
-              <p style={{ marginTop: 8, fontSize: 15, fontWeight: 500 }}>{profile.thesis}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-tight" style={{ background: "var(--paper-dim)" }}>
+      <section className="section-tight">
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-kicker">What I work on</div>
+              <div className="section-kicker"><span className="dash" />What I work on</div>
               <h2 className="section-title">Research interests</h2>
             </div>
           </div>
           <div className="grid-3">
-            {researchInterests.map((r, i) => (
-              <div className="card interest-card" key={r.title}>
-                <div className="idx">{String(i + 1).padStart(2, "0")}</div>
-                <h4>{r.title}</h4>
-                <p>{r.desc}</p>
-              </div>
-            ))}
+            {researchInterests.map((r, i) => {
+              const Icon = interestIcons[i % interestIcons.length];
+              return (
+                <div className="card interest-card" key={r.title}>
+                  <div className="icon-wrap"><Icon size={20} strokeWidth={2} /></div>
+                  <h4>{r.title}</h4>
+                  <p>{r.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -91,10 +103,10 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="section-kicker">Selected work</div>
+              <div className="section-kicker"><span className="dash" />Selected work</div>
               <h2 className="section-title">Featured research projects</h2>
             </div>
-            <Link className="section-link" to="/projects">All projects on GitHub →</Link>
+            <Link className="section-link" to="/projects">All projects on GitHub <ArrowUpRight size={15} /></Link>
           </div>
           <div className="grid-3">
             {featuredProjects.slice(0, 3).map((p, i) => (
@@ -117,14 +129,16 @@ export default function Home() {
           <div className="contact-band">
             <div className="contact-band-inner">
               <div>
-                <h2 style={{ color: "#fff", fontSize: 28 }}>Let's connect.</h2>
-                <p style={{ color: "rgba(255,255,255,0.65)", marginTop: 10, maxWidth: "50ch" }}>
+                <h2 style={{ fontSize: 30 }}>Let's build something.</h2>
+                <p style={{ color: "var(--text-dim)", marginTop: 12, maxWidth: "50ch" }}>
                   I welcome conversations about robot learning, humanoid control, and sim-to-real transfer.
                 </p>
               </div>
               <div className="contact-links">
-                <Link className="btn btn-primary" to="/contact">Get in touch</Link>
-                <a className="btn btn-ghost" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <Link className="btn btn-primary" to="/contact">Get in touch <ArrowRight size={16} /></Link>
+                <a className="btn btn-ghost" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
+                  <Github size={16} /> GitHub
+                </a>
               </div>
             </div>
           </div>

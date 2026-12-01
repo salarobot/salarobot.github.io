@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Github } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import { useGithubRepos } from "../hooks/useGithubRepos";
 import { profile } from "../data/profile";
@@ -25,13 +26,13 @@ export default function Projects() {
     <div>
       <section className="page-hero">
         <div className="container">
-          <div className="section-kicker" style={{ color: "var(--teal-400)" }}>Live from GitHub</div>
+          <div className="section-kicker"><span className="dash" /><Github size={13} /> Live from GitHub</div>
           <h1>All projects</h1>
           <p>
             Pulled live from{" "}
             {USERNAMES.map((u, i) => (
               <span key={u}>
-                <a href={`https://github.com/${u}`} target="_blank" rel="noreferrer" style={{ color: "var(--teal-400)", textDecoration: "underline" }}>
+                <a href={`https://github.com/${u}`} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)", textDecoration: "underline" }}>
                   github.com/{u}
                 </a>
                 {i < USERNAMES.length - 1 ? " and " : ""}
