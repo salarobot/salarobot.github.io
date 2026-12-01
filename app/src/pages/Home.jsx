@@ -15,9 +15,8 @@ export default function Home() {
       <section className="hero">
         <div className="hero-inner">
           <div>
-            <h1>
-              Reinforcement learning, <em>embodied in motion.</em>
-            </h1>
+            <h3 className="hero-greeting">Hi, I'm</h3>
+            <h1 className="hero-name">{profile.name}</h1>
             <p className="hero-sub">{profile.summary}</p>
 
             <div className="float-badge" style={{ position: "static", display: "inline-flex", marginTop: 22 }}>
@@ -147,8 +146,8 @@ export default function Home() {
             </div>
             <Link className="section-link" to="/videos">All videos <ArrowUpRight size={14} strokeWidth={1.8} /></Link>
           </div>
-          <div className="grid-3">
-            {videos.slice(0, 3).map((v) => (
+          <div className="video-featured">
+            {videos.slice(0, 1).map((v) => (
               <div className="card video-card" key={v.id}>
                 <div className="video-frame">
                   <iframe

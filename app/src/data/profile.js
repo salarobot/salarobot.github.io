@@ -129,16 +129,22 @@ export const publications = [
     title: "Curriculum-Based Learning Multi Industrial Object Reorientation with a Dual-Arm Humanoid Robot",
     meta: "S. Mokhtari Laleh · 3rd International Conference on Intelligent Digital Systems and Sustainable Technology (ICIDST 2026)",
     badge: "Accepted",
+    type: "paper",
+    featured: true,
   },
   {
     year: "2024",
     title: "Transfer Learning-Based Face Mask Detection System",
     meta: "S. Mokhtari Laleh · 9th Advanced Engineering Days (AED), Mersin University, Türkiye · Sep 2024",
+    badge: "Published",
+    type: "paper",
   },
   {
     year: "2022",
     title: "Python Webinar",
     meta: "Lecturer, University of Tabriz, online · Jul 2022",
+    badge: "Talk",
+    type: "talk",
   },
 ];
 
