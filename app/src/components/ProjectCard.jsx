@@ -1,9 +1,16 @@
 import { Bot, Map, Radar, Users, LineChart, GitBranch, Cpu, Code2, Star, ArrowUpRight } from "lucide-react";
 
 const ICONS = [Bot, Map, Radar, Users, LineChart, GitBranch, Cpu, Code2];
+const MAX_DESC = 150;
+
+function truncate(text, max) {
+  if (!text || text.length <= max) return text;
+  return `${text.slice(0, max - 1).trimEnd()}…`;
+}
 
 export default function ProjectCard({ title, tagline, desc, tags = [], url, homepage, stars, seed = 0 }) {
   const Icon = ICONS[seed % ICONS.length];
+  const shortDesc = truncate(desc, MAX_DESC);
 
   return (
     <div className="card project-card">
@@ -15,7 +22,7 @@ export default function ProjectCard({ title, tagline, desc, tags = [], url, home
       <div className="project-body">
         {tagline && <div className="project-tagline">{tagline}</div>}
         <h3 className="project-title">{title}</h3>
-        {desc && <p className="project-desc">{desc}</p>}
+        {shortDesc && <p className="project-desc">{shortDesc}</p>}
         {tags.length > 0 && (
           <div className="project-tags">
             {tags.map((t) => (

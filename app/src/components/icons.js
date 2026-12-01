@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin, Youtube } from "lucide-react";
 
 export const socialIconMap = {
   github: Github,
@@ -6,4 +6,5 @@ export const socialIconMap = {
   mail: Mail,
   phone: Phone,
   "map-pin": MapPin,
+  youtube: Youtube,
 };

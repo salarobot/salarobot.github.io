@@ -1,6 +1,7 @@
-import { Send, Globe } from "lucide-react";
+import { Send, Globe, Github } from "lucide-react";
 import { profile, socials } from "../data/profile";
 import { socialIconMap } from "../components/icons";
+import GithubPicker from "../components/GithubPicker";
 
 export default function Contact() {
   return (
@@ -20,6 +21,13 @@ export default function Contact() {
               <span className="sk-ic"><Globe size={14} strokeWidth={1.6} /></span> Channels
             </div>
             <div className="social-grid">
+              <GithubPicker className="social-pill">
+                <span className="sp-ic"><Github size={15} strokeWidth={1.6} /></span>
+                <span>
+                  <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>GitHub</div>
+                  <div>Choose an account</div>
+                </span>
+              </GithubPicker>
               {socials.map((s) => {
                 const Icon = socialIconMap[s.icon];
                 const content = (

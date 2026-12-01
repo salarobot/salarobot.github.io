@@ -4,7 +4,8 @@ import {
   GraduationCap, ArrowRight, ArrowUpRight, Download, Github,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
-import { profile, researchInterests, featuredProjects, robots } from "../data/profile";
+import GithubPicker from "../components/GithubPicker";
+import { profile, researchInterests, featuredProjects, robots, videos } from "../data/profile";
 
 const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
@@ -14,13 +15,8 @@ export default function Home() {
       <section className="hero">
         <div className="hero-inner">
           <div>
-            <div className="eyebrow-row">
-              <span className="eyebrow">Reinforcement Learning</span>
-              <span className="eyebrow">Humanoid Robotics</span>
-              <span className="eyebrow">Embodied AI</span>
-            </div>
             <h1>
-              Researching machines that <em>learn to move.</em>
+              Reinforcement learning, <em>embodied in motion.</em>
             </h1>
             <p className="hero-sub">{profile.summary}</p>
 
@@ -39,9 +35,9 @@ export default function Home() {
               <Link className="btn btn-ghost" to="/research">
                 Research profile <ArrowRight size={15} strokeWidth={1.8} />
               </Link>
-              <a className="btn btn-outline-dark" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
+              <GithubPicker className="btn btn-outline-dark">
                 <Github size={15} strokeWidth={1.8} /> GitHub
-              </a>
+              </GithubPicker>
             </div>
           </div>
 
@@ -51,7 +47,7 @@ export default function Home() {
                 <img src={profile.photo} alt={profile.name} />
               </div>
             </div>
-            <p className="portrait-caption">{profile.location}</p>
+            <p className="portrait-caption">Fig. 01 — Salar's research in RL &amp; Humanoids</p>
             <div className="float-badge badge-top-left">
               <span className="ic"><Bot size={15} strokeWidth={1.6} /></span>
               <div>
@@ -144,6 +140,37 @@ export default function Home() {
 
       <section>
         <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />On YouTube</div>
+              <h2 className="section-title">Latest videos</h2>
+            </div>
+            <Link className="section-link" to="/videos">All videos <ArrowUpRight size={14} strokeWidth={1.8} /></Link>
+          </div>
+          <div className="grid-3">
+            {videos.slice(0, 3).map((v) => (
+              <div className="card video-card" key={v.id}>
+                <div className="video-frame">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${v.id}`}
+                    title={v.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+                <div className="video-body">
+                  <div className="video-title">{v.title}</div>
+                  <div className="video-date">{new Date(v.date).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container">
           <div className="contact-band">
             <div className="contact-band-inner">
               <div>
@@ -154,9 +181,9 @@ export default function Home() {
               </div>
               <div className="contact-links">
                 <Link className="btn btn-primary" to="/contact">Get in touch <ArrowRight size={15} strokeWidth={1.8} /></Link>
-                <a className="btn btn-ghost" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
+                <GithubPicker className="btn btn-ghost">
                   <Github size={15} strokeWidth={1.8} /> GitHub
-                </a>
+                </GithubPicker>
               </div>
             </div>
           </div>

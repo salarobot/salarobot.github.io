@@ -1,5 +1,7 @@
+import { Github } from "lucide-react";
 import { profile, socials } from "../data/profile";
 import { socialIconMap } from "./icons";
+import GithubPicker from "./GithubPicker";
 
 export default function Footer() {
   const iconLinks = socials.filter((s) => s.href);
@@ -9,6 +11,9 @@ export default function Footer() {
       <div className="container footer-inner">
         <span>© {new Date().getFullYear()} {profile.name}. Built with React.</span>
         <div className="footer-socials">
+          <GithubPicker className="icon-btn">
+            <Github size={16} strokeWidth={1.6} />
+          </GithubPicker>
           {iconLinks.map((s) => {
             const Icon = socialIconMap[s.icon];
             return (

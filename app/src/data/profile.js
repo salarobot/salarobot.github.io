@@ -1,6 +1,6 @@
 export const profile = {
   name: "Salar Mokhtari Laleh",
-  tagline: "M.Sc. Student · RL, Deep RL & Robotics",
+  tagline: "RL, Deep RL & Robotics",
   location: "Taipei, Taiwan",
   phone: "+886 (921) 110-193",
   email: "salarmokhtari0@gmail.com",
@@ -20,12 +20,29 @@ export const profile = {
 };
 
 export const socials = [
-  { key: "github-salarrobot", icon: "github", label: "GitHub", value: "@salarrobot", href: "https://github.com/salarrobot" },
-  { key: "github-salarobot", icon: "github", label: "GitHub", value: "@salarobot", href: "https://github.com/salarobot" },
   { key: "linkedin", icon: "linkedin", label: "LinkedIn", value: "salar-mokhtari-laleh", href: "https://www.linkedin.com/in/salar-mokhtari-laleh" },
+  { key: "youtube", icon: "youtube", label: "YouTube", value: "@salarmokhtariL", href: "https://www.youtube.com/@salarmokhtariL" },
   { key: "email", icon: "mail", label: "Email", value: "salarmokhtari0@gmail.com", href: "mailto:salarmokhtari0@gmail.com" },
   { key: "phone", icon: "phone", label: "Phone", value: "+886 (921) 110-193", href: "tel:+886921110193" },
   { key: "location", icon: "map-pin", label: "Location", value: "Taipei, Taiwan", href: null },
+];
+
+export const videos = [
+  {
+    id: "JjTUd9JiuM4",
+    title: "AMRN — a complete 2D navigation stack for a car-like mobile robot, in pure Python",
+    date: "2026-08-20",
+  },
+  {
+    id: "6a20a2TzUcA",
+    title: "The Diablo with upper body simulation in Isaac Gym — ERC Lab",
+    date: "2024-11-27",
+  },
+  {
+    id: "C_6cKtxQCBo",
+    title: "The Diablo simulation in Isaac Gym — ERC Lab",
+    date: "2024-11-15",
+  },
 ];
 
 export const researchInterests = [
@@ -38,11 +55,11 @@ export const researchInterests = [
 ];
 
 export const robots = [
-  { name: "Unitree G1", image: "/images/unitree-g1.jpeg", note: "Humanoid bimanual manipulation & whole-body control" },
-  { name: "ROBOTIS THORMANG3", image: "/images/thormang3.webp", note: "29-DoF humanoid locomotion & push recovery" },
-  { name: "Diablo", image: "/images/diablo.webp", note: "Wheeled-legged mobile robot" },
-  { name: "ROBOTIS OP3", image: "/images/op3.jpeg", note: "Small-scale humanoid for RL & control research" },
-  { name: "SO-101", image: "/images/so101.jpeg", note: "Robotic arm for manipulation research" },
+  { name: "Unitree G1", image: "/images/unitree-g1.png", note: "Humanoid bimanual manipulation & whole-body control" },
+  { name: "ROBOTIS THORMANG3", image: "/images/thormang3.png", note: "29-DoF humanoid locomotion & push recovery" },
+  { name: "Diablo", image: "/images/diablo.png", note: "Wheeled-legged mobile robot" },
+  { name: "ROBOTIS OP3", image: "/images/op3.png", note: "Small-scale humanoid for RL & control research" },
+  { name: "SO-101", image: "/images/so101.png", note: "Robotic arm for manipulation research" },
 ];
 
 export const education = [
