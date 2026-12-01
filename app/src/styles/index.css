@@ -327,6 +327,10 @@ svg { display: block; }
 .badge-top-left { top: 5%; left: -10%; }
 .badge-bottom-right { bottom: 6%; right: -12%; }
 
+.float-badge-sm { padding: 6px 10px; gap: 7px; }
+.float-badge-sm .tt { font-size: 8px; }
+.float-badge-sm .tv { font-size: 11px; }
+
 /* ---------- Sections ---------- */
 section { padding: 88px 0; }
 .section-tight { padding: 64px 0; }
@@ -586,8 +590,21 @@ section { padding: 88px 0; }
   grid-template-columns: repeat(5, 1fr);
   gap: 18px;
 }
-.robot-card { overflow: hidden; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.robot-card { overflow: hidden; transition: transform .18s, border-color .18s, box-shadow .18s; cursor: pointer; }
 .robot-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 14px 32px -16px rgba(27,27,31,0.2); }
+.robot-card:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.robot-modal-photo {
+  margin-top: 4px;
+  height: 220px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.robot-modal-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .robot-photo {
   height: 140px;
   background: var(--surface-soft);

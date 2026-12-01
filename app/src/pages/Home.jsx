@@ -1,13 +1,37 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map,
-  GraduationCap, ArrowRight, ArrowUpRight, Download, Github,
+  GraduationCap, ArrowRight, ArrowUpRight, Download, Github, MessageCircle, Check,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
+import RobotCard from "../components/RobotCard";
 import GithubPicker from "../components/GithubPicker";
-import { profile, researchInterests, featuredProjects, robots, videos } from "../data/profile";
+import { profile, researchInterests, featuredProjects, robots, videos, socials } from "../data/profile";
 
 const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
+
+function DiscordButton({ className }) {
+  const [copied, setCopied] = useState(false);
+  const discord = socials.find((s) => s.key === "discord");
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(discord.value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // clipboard unavailable; no-op
+    }
+  };
+
+  return (
+    <button type="button" className={className} onClick={copy} title="Click to copy Discord username">
+      {copied ? <Check size={15} strokeWidth={1.8} /> : <MessageCircle size={15} strokeWidth={1.8} />}
+      {copied ? "Copied!" : "Discord"}
+    </button>
+  );
+}
 
 export default function Home() {
   return (
@@ -37,6 +61,7 @@ export default function Home() {
               <GithubPicker className="btn btn-outline-dark">
                 <Github size={15} strokeWidth={1.8} /> GitHub
               </GithubPicker>
+              <DiscordButton className="btn btn-outline-dark" />
             </div>
           </div>
 
@@ -47,18 +72,18 @@ export default function Home() {
               </div>
             </div>
             <p className="portrait-caption">Fig. 01 — Salar's research in RL &amp; Humanoids</p>
-            <div className="float-badge badge-top-left">
-              <span className="ic"><Bot size={15} strokeWidth={1.6} /></span>
+            <div className="float-badge float-badge-sm badge-top-left">
+              <span className="ic"><Bot size={13} strokeWidth={1.6} /></span>
               <div>
                 <div className="tt">Status</div>
                 <div className="tv">Graduate Researcher</div>
               </div>
             </div>
             <div className="float-badge badge-bottom-right">
-              <span className="ic"><GraduationCap size={15} strokeWidth={1.6} /></span>
+              <span className="ic"><Boxes size={15} strokeWidth={1.6} /></span>
               <div>
-                <div className="tt">Program</div>
-                <div className="tv">M.Sc. · NTNU, ERC</div>
+                <div className="tt">Works with</div>
+                <div className="tv">{robots.length} robot platforms</div>
               </div>
             </div>
           </div>
@@ -98,15 +123,7 @@ export default function Home() {
           </div>
           <div className="grid-robots">
             {robots.map((r) => (
-              <div className="card robot-card" key={r.name}>
-                <div className="robot-photo">
-                  <img src={r.image} alt={r.name} />
-                </div>
-                <div className="robot-body">
-                  <h4>{r.name}</h4>
-                  <p>{r.note}</p>
-                </div>
-              </div>
+              <RobotCard key={r.name} name={r.name} image={r.image} note={r.note} detail={r.detail} tags={r.tags} />
             ))}
           </div>
         </div>

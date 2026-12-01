@@ -47,20 +47,50 @@ export const videos = [
 ];
 
 export const researchInterests = [
-  { title: "Robot Learning & Deep RL", desc: "Designing reward functions and curricula that turn raw physics simulation into stable, transferable control policies." },
-  { title: "Humanoid Locomotion & Control", desc: "Teaching high-DoF humanoids to walk, balance, and recover from pushes without falling apart." },
-  { title: "Robust Sim-to-Real Transfer", desc: "Closing the reality gap with domain randomization across mass, friction, disturbances, and sensor noise." },
-  { title: "Manipulation & Bimanual Skills", desc: "Coordinating two arms to reorient, flip, and handle objects the way an industrial worker would." },
-  { title: "Embodied AI & World Models", desc: "Exploring representations that let agents reason about physics, not just react to pixels." },
-  { title: "SLAM & Autonomous Navigation", desc: "Mapping, localizing, and planning paths for robots that have to find their own way around." },
+  { title: "Robot Learning & Deep RL", desc: "Reward design & policy training." },
+  { title: "Humanoid Locomotion & Control", desc: "Walking, balance & push recovery." },
+  { title: "Robust Sim-to-Real Transfer", desc: "Domain randomization & transfer." },
+  { title: "Manipulation & Bimanual Skills", desc: "Dual-arm object handling." },
+  { title: "Embodied AI & World Models", desc: "Physically grounded representations." },
+  { title: "SLAM & Autonomous Navigation", desc: "Mapping, localization & planning." },
 ];
 
 export const robots = [
-  { name: "Unitree G1", image: "/images/unitree-g1.png", note: "Humanoid bimanual manipulation & whole-body control" },
-  { name: "ROBOTIS THORMANG3", image: "/images/thormang3.png", note: "29-DoF humanoid locomotion & push recovery" },
-  { name: "Diablo", image: "/images/diablo.png", note: "Wheeled-legged mobile robot" },
-  { name: "ROBOTIS OP3", image: "/images/op3.png", note: "Small-scale humanoid for RL & control research" },
-  { name: "SO-101", image: "/images/so101.png", note: "Robotic arm for manipulation research" },
+  {
+    name: "Unitree G1",
+    image: "/images/unitree-g1.png",
+    note: "Humanoid bimanual manipulation & whole-body control",
+    detail: "A full-size humanoid used to study PPO-based bimanual object manipulation and whole-body control, building on locomotion and push-recovery work from THORMANG3.",
+    tags: ["Bimanual Manipulation", "Whole-Body Control", "PPO"],
+  },
+  {
+    name: "ROBOTIS THORMANG3",
+    image: "/images/thormang3.png",
+    note: "29-DoF humanoid locomotion & push recovery",
+    detail: "A 29-DoF humanoid platform for comparing on-policy PPO with off-policy SAC. Involved correcting inertial parameters, an automated stand-hold validator, and a 13-term reward for locomotion and push recovery with domain randomization.",
+    tags: ["29-DoF", "MuJoCo", "PPO vs. SAC"],
+  },
+  {
+    name: "Diablo",
+    image: "/images/diablo.png",
+    note: "Wheeled-legged mobile robot",
+    detail: "A wheeled-legged mobile robot used for upper-body simulation and control experiments in NVIDIA Isaac Gym at the ERC Lab.",
+    tags: ["Wheeled-Legged", "Isaac Gym"],
+  },
+  {
+    name: "ROBOTIS OP3",
+    image: "/images/op3.png",
+    note: "Small-scale humanoid for RL & control research",
+    detail: "A small-scale humanoid used as an accessible testbed for reinforcement learning and control experiments before scaling up to larger platforms.",
+    tags: ["RL Testbed", "Control"],
+  },
+  {
+    name: "SO-101",
+    image: "/images/so101.png",
+    note: "Robotic arm for manipulation research",
+    detail: "A robotic arm used for manipulation research, including grasping and object-handling experiments.",
+    tags: ["Manipulation", "Robotic Arm"],
+  },
 ];
 
 export const education = [
