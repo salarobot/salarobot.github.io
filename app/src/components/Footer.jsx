@@ -13,7 +13,7 @@ export default function Footer() {
             const Icon = socialIconMap[s.icon];
             return (
               <a key={s.key} className="icon-btn" href={s.href} target="_blank" rel="noreferrer" title={`${s.label} · ${s.value}`}>
-                <Icon size={17} strokeWidth={2} />
+                <Icon size={16} strokeWidth={1.6} />
               </a>
             );
           })}

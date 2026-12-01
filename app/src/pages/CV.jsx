@@ -23,7 +23,7 @@ export default function CV() {
             <p>Research roles, teaching, technical skills, and full academic record.</p>
           </div>
           <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">
-            <Download size={16} /> Download full PDF
+            <Download size={15} strokeWidth={1.7} /> Download full PDF
           </a>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function CV() {
           <div className="timeline">
             {experience.map((e) => (
               <div className={`t-item ${e.current ? "current" : ""}`} key={e.role}>
-                <div className="t-icon"><Briefcase size={15} /></div>
+                <div className="t-icon"><Briefcase size={15} strokeWidth={1.6} /></div>
                 <div className="t-row">
                   <div className="t-role">{e.role}</div>
                   <div className="t-date">{e.date}</div>
@@ -65,7 +65,7 @@ export default function CV() {
           <div className="timeline">
             {education.map((e) => (
               <div className="t-item" key={e.degree}>
-                <div className="t-icon"><GraduationCap size={15} /></div>
+                <div className="t-icon"><GraduationCap size={15} strokeWidth={1.6} /></div>
                 <div className="t-row">
                   <div className="t-role">{e.degree}</div>
                   <div className="t-date">{e.date}</div>
@@ -91,7 +91,7 @@ export default function CV() {
           <div className="timeline">
             {teaching.map((t) => (
               <div className="t-item" key={t.title}>
-                <div className="t-icon"><School size={15} /></div>
+                <div className="t-icon"><School size={15} strokeWidth={1.6} /></div>
                 <div className="t-row">
                   <div className="t-role" style={{ fontSize: 15 }}>{t.title}</div>
                   <div className="t-date">{t.date}</div>
@@ -116,7 +116,7 @@ export default function CV() {
               const Icon = skillIcons[i % skillIcons.length];
               return (
                 <div className="skill-row" key={s.label}>
-                  <div className="skill-label"><span className="sk-ic"><Icon size={14} /></span>{s.label}</div>
+                  <div className="skill-label"><span className="sk-ic"><Icon size={14} strokeWidth={1.6} /></span>{s.label}</div>
                   <div className="skill-value">{s.value}</div>
                 </div>
               );
@@ -155,19 +155,19 @@ export default function CV() {
           <div className="grid-2">
             <div className="card" style={{ padding: "24px 26px" }}>
               <h4 style={{ fontSize: 15, marginBottom: 14, display: "flex", alignItems: "center", gap: 10 }}>
-                <Award size={16} color="var(--cyan)" /> Tests &amp; certifications
+                <Award size={15} strokeWidth={1.6} color="var(--navy)" /> Tests &amp; certifications
               </h4>
               <ul>
                 {tests.map((t) => (
-                  <li key={t} style={{ fontSize: 13.8, color: "var(--text-dim)", padding: "10px 0", borderBottom: "1px solid var(--border)" }}>{t}</li>
+                  <li key={t} style={{ fontSize: 13.8, color: "var(--ink-soft)", padding: "10px 0", borderBottom: "1px solid var(--border)" }}>{t}</li>
                 ))}
               </ul>
             </div>
             <div className="card" style={{ padding: "24px 26px" }}>
               <h4 style={{ fontSize: 15, marginBottom: 14, display: "flex", alignItems: "center", gap: 10 }}>
-                <LangIcon size={16} color="var(--cyan)" /> Languages
+                <LangIcon size={15} strokeWidth={1.6} color="var(--navy)" /> Languages
               </h4>
-              <p style={{ fontSize: 13.8, color: "var(--text-dim)" }}>{languages}</p>
+              <p style={{ fontSize: 13.8, color: "var(--ink-soft)" }}>{languages}</p>
             </div>
           </div>
         </div>

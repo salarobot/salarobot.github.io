@@ -33,8 +33,8 @@ export default function Publications() {
           <h2 className="section-title" style={{ marginBottom: 24 }}>Reviewing &amp; community</h2>
           <ul>
             {service.map((s) => (
-              <li key={s} style={{ display: "flex", gap: 12, fontSize: 14.5, color: "var(--text-dim)", padding: "14px 0", borderBottom: "1px solid var(--border)" }}>
-                <Award size={16} color="var(--cyan)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <li key={s} style={{ display: "flex", gap: 12, fontSize: 14.5, color: "var(--ink-soft)", padding: "14px 0", borderBottom: "1px solid var(--border)" }}>
+                <Award size={14} strokeWidth={1.6} color="var(--navy)" style={{ flexShrink: 0, marginTop: 2 }} />
                 {s}
               </li>
             ))}

@@ -32,7 +32,7 @@ export default function Research() {
               const Icon = interestIcons[i % interestIcons.length];
               return (
                 <div className="card interest-card" key={r.title}>
-                  <div className="icon-wrap"><Icon size={20} strokeWidth={2} /></div>
+                  <div className="icon-wrap"><Icon size={18} strokeWidth={1.6} /></div>
                   <h4>{r.title}</h4>
                   <p>{r.desc}</p>
                 </div>

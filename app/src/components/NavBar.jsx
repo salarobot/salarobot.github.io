@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
-import { Bot, Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, ArrowDown } from "lucide-react";
+import { Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, ArrowDown } from "lucide-react";
 import { profile } from "../data/profile";
+import Logo from "./Logo";
 
 const links = [
   { to: "/", label: "Home", icon: HomeIcon },
@@ -17,7 +18,7 @@ export default function NavBar() {
       <div className="nav-inner">
         <NavLink to="/" className="brand">
           <span className="brand-mark">
-            <Bot size={20} strokeWidth={2.4} />
+            <Logo size={19} strokeWidth={1.7} />
           </span>
           <span className="brand-text">
             <div className="name">Salar Mokhtari Laleh</div>
@@ -32,7 +33,7 @@ export default function NavBar() {
               end={l.to === "/"}
               className={({ isActive }) => (isActive ? "active" : "")}
             >
-              <l.icon size={14} strokeWidth={2.2} />
+              <l.icon size={14} strokeWidth={1.6} />
               {l.label}
             </NavLink>
           ))}
@@ -42,7 +43,7 @@ export default function NavBar() {
             rel="noreferrer"
             className="btn nav-cta"
           >
-            <ArrowDown size={14} strokeWidth={2.4} /> CV
+            <ArrowDown size={14} strokeWidth={1.8} /> CV
           </a>
         </nav>
       </div>

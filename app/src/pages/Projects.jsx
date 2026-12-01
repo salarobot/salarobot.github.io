@@ -26,13 +26,13 @@ export default function Projects() {
     <div>
       <section className="page-hero">
         <div className="container">
-          <div className="section-kicker"><span className="dash" /><Github size={13} /> Live from GitHub</div>
+          <div className="section-kicker"><span className="dash" /><Github size={13} strokeWidth={1.6} /> Live from GitHub</div>
           <h1>All projects</h1>
           <p>
             Pulled live from{" "}
             {USERNAMES.map((u, i) => (
               <span key={u}>
-                <a href={`https://github.com/${u}`} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)", textDecoration: "underline" }}>
+                <a href={`https://github.com/${u}`} target="_blank" rel="noreferrer" style={{ color: "var(--navy)", textDecoration: "underline" }}>
                   github.com/{u}
                 </a>
                 {i < USERNAMES.length - 1 ? " and " : ""}

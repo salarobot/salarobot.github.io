@@ -21,19 +21,19 @@ export default function Home() {
               <span className="eyebrow">Embodied AI</span>
             </div>
             <h1>
-              Teaching machines<br />to <span className="grad">move &amp; think.</span>
+              Teaching machines to <em>move &amp; think.</em>
             </h1>
             <p className="hero-sub">{profile.summary}</p>
 
             <div className="hero-actions">
               <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">
-                <Download size={16} /> Download CV
+                <Download size={15} strokeWidth={1.8} /> Download CV
               </a>
               <Link className="btn btn-ghost" to="/research">
-                Research profile <ArrowRight size={16} />
+                Research profile <ArrowRight size={15} strokeWidth={1.8} />
               </Link>
               <a className="btn btn-outline-dark" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
-                <Github size={16} /> GitHub
+                <Github size={15} strokeWidth={1.8} /> GitHub
               </a>
             </div>
 
@@ -42,7 +42,7 @@ export default function Home() {
                 const Icon = statIcons[i % statIcons.length];
                 return (
                   <div className="stat" key={s.label}>
-                    <Icon size={16} color="var(--cyan)" style={{ marginBottom: 8 }} />
+                    <Icon size={15} strokeWidth={1.6} color="var(--navy)" style={{ marginBottom: 8 }} />
                     <div className="num">{s.num}</div>
                     <div className="label">{s.label}</div>
                   </div>
@@ -52,21 +52,21 @@ export default function Home() {
           </div>
 
           <div className="hero-portrait">
-            <div className="portrait-glow" />
             <div className="portrait-frame">
               <div className="portrait-frame-inner">
                 <img src={profile.photo} alt={profile.name} />
               </div>
             </div>
+            <p className="portrait-caption">{profile.location}</p>
             <div className="float-badge badge-top-left">
-              <span className="ic"><Bot size={16} /></span>
+              <span className="ic"><Bot size={15} strokeWidth={1.6} /></span>
               <div>
                 <div className="tt">Status</div>
                 <div className="tv">{profile.status.title}</div>
               </div>
             </div>
             <div className="float-badge badge-bottom-right">
-              <span className="ic"><Cpu size={16} /></span>
+              <span className="ic"><Cpu size={15} strokeWidth={1.6} /></span>
               <div>
                 <div className="tt">Based in</div>
                 <div className="tv">{profile.location}</div>
@@ -89,7 +89,7 @@ export default function Home() {
               const Icon = interestIcons[i % interestIcons.length];
               return (
                 <div className="card interest-card" key={r.title}>
-                  <div className="icon-wrap"><Icon size={20} strokeWidth={2} /></div>
+                  <div className="icon-wrap"><Icon size={18} strokeWidth={1.6} /></div>
                   <h4>{r.title}</h4>
                   <p>{r.desc}</p>
                 </div>
@@ -106,7 +106,7 @@ export default function Home() {
               <div className="section-kicker"><span className="dash" />Selected work</div>
               <h2 className="section-title">Featured research projects</h2>
             </div>
-            <Link className="section-link" to="/projects">All projects on GitHub <ArrowUpRight size={15} /></Link>
+            <Link className="section-link" to="/projects">All projects on GitHub <ArrowUpRight size={14} strokeWidth={1.8} /></Link>
           </div>
           <div className="grid-3">
             {featuredProjects.slice(0, 3).map((p, i) => (
@@ -129,15 +129,15 @@ export default function Home() {
           <div className="contact-band">
             <div className="contact-band-inner">
               <div>
-                <h2 style={{ fontSize: 30 }}>Let's build something.</h2>
-                <p style={{ color: "var(--text-dim)", marginTop: 12, maxWidth: "50ch" }}>
+                <h2 style={{ fontSize: 28 }}>Let's build something.</h2>
+                <p style={{ marginTop: 12, maxWidth: "50ch" }}>
                   I welcome conversations about robot learning, humanoid control, and sim-to-real transfer.
                 </p>
               </div>
               <div className="contact-links">
-                <Link className="btn btn-primary" to="/contact">Get in touch <ArrowRight size={16} /></Link>
+                <Link className="btn btn-primary" to="/contact">Get in touch <ArrowRight size={15} strokeWidth={1.8} /></Link>
                 <a className="btn btn-ghost" href="https://github.com/salarrobot" target="_blank" rel="noreferrer">
-                  <Github size={16} /> GitHub
+                  <Github size={15} strokeWidth={1.8} /> GitHub
                 </a>
               </div>
             </div>

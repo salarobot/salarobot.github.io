@@ -17,16 +17,16 @@ export default function Contact() {
         <div className="container" style={{ maxWidth: 820 }}>
           <div className="card" style={{ padding: 40 }}>
             <div className="skill-label" style={{ marginBottom: 18 }}>
-              <span className="sk-ic"><Globe size={15} /></span> Channels
+              <span className="sk-ic"><Globe size={14} strokeWidth={1.6} /></span> Channels
             </div>
             <div className="social-grid">
               {socials.map((s) => {
                 const Icon = socialIconMap[s.icon];
                 const content = (
                   <>
-                    <span className="sp-ic"><Icon size={16} strokeWidth={2} /></span>
+                    <span className="sp-ic"><Icon size={15} strokeWidth={1.6} /></span>
                     <span>
-                      <div style={{ fontSize: 11, color: "var(--text-dimmer)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.label}</div>
+                      <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.label}</div>
                       <div>{s.value}</div>
                     </span>
                   </>
@@ -45,7 +45,7 @@ export default function Contact() {
 
             <div style={{ marginTop: 34 }}>
               <a className="btn btn-primary" href={`mailto:${profile.email}`}>
-                <Send size={16} /> Email me
+                <Send size={15} strokeWidth={1.7} /> Email me
               </a>
             </div>
           </div>
