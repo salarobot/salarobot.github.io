@@ -30,6 +30,11 @@ export const socials = [
 
 export const videos = [
   {
+    id: "ex4oP5zhIZI",
+    title: "Fast TD3 based humanoid stair locomotion in MuJoCo",
+    date: "2026-12-02",
+  },
+  {
     id: "JjTUd9JiuM4",
     title: "AMRN — a complete 2D navigation stack for a car-like mobile robot, in pure Python",
     date: "2026-08-20",
