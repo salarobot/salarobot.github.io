@@ -28,28 +28,9 @@ export const socials = [
   { key: "location", icon: "map-pin", label: "Location", value: "Taipei, Taiwan", href: null },
 ];
 
-export const videos = [
-  {
-    id: "ex4oP5zhIZI",
-    title: "Fast TD3 based humanoid stair locomotion in MuJoCo",
-    date: "2026-12-02",
-  },
-  {
-    id: "JjTUd9JiuM4",
-    title: "AMRN — a complete 2D navigation stack for a car-like mobile robot, in pure Python",
-    date: "2026-08-20",
-  },
-  {
-    id: "6a20a2TzUcA",
-    title: "The Diablo with upper body simulation in Isaac Gym — ERC Lab",
-    date: "2024-11-27",
-  },
-  {
-    id: "C_6cKtxQCBo",
-    title: "The Diablo simulation in Isaac Gym — ERC Lab",
-    date: "2024-11-15",
-  },
-];
+// Auto-refreshed by .github/workflows/update-videos.yml from the channel's
+// public RSS feed — do not hand-edit; re-run that workflow instead.
+export { default as videos } from "./videos.json";
 
 export const researchInterests = [
   { title: "Robot Learning & Deep RL", desc: "Reward design & policy training." },
