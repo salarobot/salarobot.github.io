@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const CACHE_KEY = "gh-profiles-cache-v1";
+const CACHE_KEY = "gh-profiles-cache-v2";
 const CACHE_TTL = 1000 * 60 * 30; // 30 minutes
 
 export function useGithubProfiles(usernames) {
@@ -40,8 +40,12 @@ export function useGithubProfiles(usernames) {
             const repos = repoRes.ok ? await repoRes.json() : [];
             return {
               username,
+              name: user.name,
+              bio: user.bio,
               avatar: user.avatar_url,
               publicRepos: user.public_repos,
+              followers: user.followers,
+              following: user.following,
               url: user.html_url,
               lastProjectDate: repos[0]?.pushed_at || null,
               lastProjectName: repos[0]?.name || null,

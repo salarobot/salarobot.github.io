@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map,
-  GraduationCap, ArrowRight, ArrowUpRight, Download, Github, MessageCircle, Check,
+  GraduationCap, ArrowRight, ArrowUpRight, Download, Github, Linkedin, MessageCircle, Check,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import RobotCard from "../components/RobotCard";
 import GithubPicker from "../components/GithubPicker";
-import { profile, researchInterests, featuredProjects, robots, videos, socials } from "../data/profile";
+import GithubProfileCard from "../components/GithubProfileCard";
+import { useGithubProfiles } from "../hooks/useGithubProfiles";
+import { profile, researchInterests, featuredProjects, robots, videos, socials, references } from "../data/profile";
 
 const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
@@ -34,6 +36,8 @@ function DiscordButton({ className }) {
 }
 
 export default function Home() {
+  const { accounts: ghAccounts, loading: ghLoading } = useGithubProfiles(profile.githubAccounts);
+
   return (
     <div id="top">
       <section className="hero">
@@ -181,6 +185,55 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />Connect &amp; collaborate</div>
+              <h2 className="section-title">Where to find me</h2>
+            </div>
+          </div>
+          <div className="grid-3">
+            {profile.githubAccounts.map((username) => (
+              <GithubProfileCard
+                key={username}
+                account={ghAccounts.find((a) => a.username === username)}
+                loading={ghLoading}
+              />
+            ))}
+            <div className="card gh-profile-card">
+              <div className="gh-profile-head">
+                <img className="gh-profile-avatar" src={profile.photo} alt={profile.name} />
+                <div>
+                  <div className="gh-profile-name">{profile.name}</div>
+                  <div className="gh-profile-username"><Linkedin size={12} strokeWidth={1.8} /> LinkedIn</div>
+                </div>
+              </div>
+              <p className="gh-profile-bio">{profile.tagline} — open to research collaboration, PhD opportunities, and professional networking.</p>
+              <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer" style={{ marginTop: 16, width: "100%", justifyContent: "center" }}>
+                <Linkedin size={15} strokeWidth={1.7} /> Connect on LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 28 }}>
+            <div className="section-kicker" style={{ marginBottom: 16 }}><span className="dash" />Mentors &amp; collaborators</div>
+            <div className="collab-row">
+              {references.map((r) => (
+                <div className="collab-card" key={r.name}>
+                  <img className="collab-avatar" src={r.photo} alt={r.name} />
+                  <div>
+                    <div className="collab-name">{r.name}</div>
+                    <div className="collab-role">{r.title} · {r.org}</div>
+                  </div>
+                  <span className="collab-relation">{r.relation}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

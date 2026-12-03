@@ -212,6 +212,7 @@ export const references = [
     email: "jacky.baltes@ntnu.edu.tw",
     phone: "+886 (2) 7734-3624",
     photo: "/images/prof-baltes.jpg",
+    relation: "Reference",
   },
   {
     name: "Prof. Saeed Saeedvand",
@@ -221,6 +222,7 @@ export const references = [
     email: "saeedvand@ntnu.edu.tw",
     phone: "+886-2-7749-3541",
     photo: "/images/prof-saeedvand.jpg",
+    relation: "Supervisor",
   },
 ];
 
