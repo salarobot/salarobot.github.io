@@ -1,10 +1,12 @@
 import { Youtube } from "lucide-react";
+import PageBanner from "../components/PageBanner";
 import { videos } from "../data/profile";
 
 export default function Videos() {
   return (
     <div>
       <section className="page-hero">
+        <PageBanner icon={Youtube} />
         <div className="container">
           <div className="section-kicker"><span className="dash" /><Youtube size={13} strokeWidth={1.6} /> On YouTube</div>
           <h1>Videos</h1>
@@ -12,8 +14,14 @@ export default function Videos() {
             Demos and recordings from my research, published on my{" "}
             <a href="https://www.youtube.com/@salarmokhtariL" target="_blank" rel="noreferrer" style={{ color: "var(--navy)", textDecoration: "underline" }}>
               YouTube channel
-            </a>.
+            </a>. Auto-synced from the channel feed every few hours.
           </p>
+          <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
+            <div className="stat">
+              <div className="num">{videos.length}</div>
+              <div className="label">Videos Published</div>
+            </div>
+          </div>
         </div>
       </section>
 

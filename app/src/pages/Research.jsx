@@ -1,6 +1,7 @@
-import { BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map } from "lucide-react";
+import { BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map, FlaskConical } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
-import { featuredProjects, researchInterests } from "../data/profile";
+import PageBanner from "../components/PageBanner";
+import { featuredProjects, researchInterests, robots } from "../data/profile";
 
 const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
@@ -8,6 +9,7 @@ export default function Research() {
   return (
     <div>
       <section className="page-hero">
+        <PageBanner icon={FlaskConical} />
         <div className="container">
           <div className="section-kicker"><span className="dash" />Research</div>
           <h1>Where learning meets control</h1>
@@ -16,6 +18,20 @@ export default function Research() {
             from reward design and curriculum learning to sim-to-real transfer and
             dual-arm manipulation.
           </p>
+          <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
+            <div className="stat">
+              <div className="num">{researchInterests.length}</div>
+              <div className="label">Research Areas</div>
+            </div>
+            <div className="stat">
+              <div className="num">{featuredProjects.length}</div>
+              <div className="label">Selected Projects</div>
+            </div>
+            <div className="stat">
+              <div className="num">{robots.length}</div>
+              <div className="label">Robot Platforms</div>
+            </div>
+          </div>
         </div>
       </section>
 

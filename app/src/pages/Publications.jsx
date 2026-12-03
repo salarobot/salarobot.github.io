@@ -1,4 +1,5 @@
-import { Award, FileText, Mic, Sparkles } from "lucide-react";
+import { Award, FileText, Mic, Sparkles, BookOpen } from "lucide-react";
+import PageBanner from "../components/PageBanner";
 import { publications, service } from "../data/profile";
 
 const typeIcons = { paper: FileText, talk: Mic };
@@ -6,14 +7,31 @@ const typeIcons = { paper: FileText, talk: Mic };
 export default function Publications() {
   const featured = publications.find((p) => p.featured);
   const rest = publications.filter((p) => !p.featured);
+  const paperCount = publications.filter((p) => p.type === "paper").length;
+  const talkCount = publications.filter((p) => p.type === "talk").length;
 
   return (
     <div>
       <section className="page-hero">
+        <PageBanner icon={BookOpen} />
         <div className="container">
           <div className="section-kicker"><span className="dash" />Publications</div>
           <h1>Publications &amp; talks</h1>
           <p>Peer-reviewed papers, conference talks, and academic service.</p>
+          <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
+            <div className="stat">
+              <div className="num">{paperCount}</div>
+              <div className="label">Papers</div>
+            </div>
+            <div className="stat">
+              <div className="num">{talkCount}</div>
+              <div className="label">Talks</div>
+            </div>
+            <div className="stat">
+              <div className="num">{service.length}</div>
+              <div className="label">Service Roles</div>
+            </div>
+          </div>
         </div>
       </section>
 

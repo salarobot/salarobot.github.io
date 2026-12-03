@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Send, Globe, Github, Check } from "lucide-react";
+import { Send, Globe, Github, Check, Mail } from "lucide-react";
 import { profile, socials } from "../data/profile";
 import { socialIconMap } from "../components/icons";
 import GithubPicker from "../components/GithubPicker";
+import PageBanner from "../components/PageBanner";
+
+const topics = ["Reinforcement Learning", "Humanoid Robotics", "Sim-to-Real Transfer", "PhD Opportunities", "Research Collaboration"];
 
 function CopyPill({ s }) {
   const [copied, setCopied] = useState(false);
@@ -33,10 +36,16 @@ export default function Contact() {
   return (
     <div>
       <section className="page-hero">
+        <PageBanner icon={Mail} />
         <div className="container">
           <div className="section-kicker"><span className="dash" />Contact</div>
           <h1>Let's get in touch</h1>
           <p>I'm always open to discussing robot learning, humanoid control, and research collaboration.</p>
+          <div className="project-tags" style={{ marginTop: 20 }}>
+            {topics.map((t) => (
+              <span className="tag" key={t}>{t}</span>
+            ))}
+          </div>
         </div>
       </section>
 

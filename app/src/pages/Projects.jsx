@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Github } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
+import PageBanner from "../components/PageBanner";
 import { useGithubRepos } from "../hooks/useGithubRepos";
 import { profile } from "../data/profile";
 
@@ -16,6 +17,8 @@ export default function Projects() {
     return ["all", ...Array.from(set)];
   }, [repos]);
 
+  const totalStars = useMemo(() => repos.reduce((sum, r) => sum + (r.stars || 0), 0), [repos]);
+
   const filtered = repos.filter((r) => {
     const ownerOk = owner === "all" || r.owner === owner;
     const langOk = lang === "all" || r.language === lang;
@@ -25,6 +28,7 @@ export default function Projects() {
   return (
     <div>
       <section className="page-hero">
+        <PageBanner icon={Github} />
         <div className="container">
           <div className="section-kicker"><span className="dash" /><Github size={13} strokeWidth={1.6} /> Live from GitHub</div>
           <h1>All projects</h1>
@@ -40,6 +44,26 @@ export default function Projects() {
             ))}
             {" "}via the public GitHub API.
           </p>
+          {!loading && !error && (
+            <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
+              <div className="stat">
+                <div className="num">{repos.length}</div>
+                <div className="label">Repositories</div>
+              </div>
+              <div className="stat">
+                <div className="num">{totalStars}</div>
+                <div className="label">Total Stars</div>
+              </div>
+              <div className="stat">
+                <div className="num">{languages.length - 1}</div>
+                <div className="label">Languages</div>
+              </div>
+              <div className="stat">
+                <div className="num">{USERNAMES.length}</div>
+                <div className="label">Accounts</div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import { Download, Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award, Mail, Phone, UserRound } from "lucide-react";
+import { Download, Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award, Mail, Phone, UserRound, FileText } from "lucide-react";
 import {
   profile,
   education,
@@ -11,6 +11,7 @@ import {
   references,
 } from "../data/profile";
 import FlagChip from "../components/FlagChip";
+import PageBanner from "../components/PageBanner";
 
 const skillIcons = [Code2, BrainCircuit, Target, Bot, Compass, Wrench];
 
@@ -18,15 +19,32 @@ export default function CV() {
   return (
     <div>
       <section className="page-hero">
-        <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20 }}>
-          <div>
-            <div className="section-kicker"><span className="dash" />Curriculum Vitae</div>
-            <h1>Experience &amp; education</h1>
-            <p>Research roles, teaching, technical skills, and full academic record.</p>
-          </div>
-          <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">
+        <PageBanner icon={FileText} />
+        <div className="container">
+          <div className="section-kicker"><span className="dash" />Curriculum Vitae</div>
+          <h1>Experience &amp; education</h1>
+          <p>Research roles, teaching, technical skills, and full academic record.</p>
+          <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer" style={{ marginTop: 22 }}>
             <Download size={15} strokeWidth={1.7} /> Download full PDF
           </a>
+          <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
+            <div className="stat">
+              <div className="num">{experience.length}</div>
+              <div className="label">Roles</div>
+            </div>
+            <div className="stat">
+              <div className="num">{education.length}</div>
+              <div className="label">Degrees</div>
+            </div>
+            <div className="stat">
+              <div className="num">{teaching.length}</div>
+              <div className="label">Courses Taught</div>
+            </div>
+            <div className="stat">
+              <div className="num">{references.length}</div>
+              <div className="label">References</div>
+            </div>
+          </div>
         </div>
       </section>
 
