@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map,
-  GraduationCap, ArrowRight, ArrowUpRight, Download, Github, Linkedin, MessageCircle, Check,
+  GraduationCap, ArrowRight, ArrowUpRight, Download, Github, Linkedin, MessageCircle, Check, Briefcase,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import RobotCard from "../components/RobotCard";
@@ -45,6 +45,10 @@ export default function Home() {
           <div>
             <h3 className="hero-greeting">Hi, I'm</h3>
             <h1 className="hero-name">{profile.name}</h1>
+            <div className="hero-position">
+              <Briefcase size={14} strokeWidth={1.8} />
+              <span>{profile.status.title} <span className="hero-position-org">· {profile.status.org}</span></span>
+            </div>
             <p className="hero-sub">{profile.summary}</p>
 
             <div className="phd-callout">
