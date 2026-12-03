@@ -331,6 +331,80 @@ svg { display: block; }
 .float-badge-sm .tt { font-size: 8px; }
 .float-badge-sm .tv { font-size: 11px; }
 
+/* ---------- PhD callout ---------- */
+.phd-callout {
+  position: relative;
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--navy) 0%, var(--navy-dark) 100%);
+  overflow: hidden;
+  box-shadow: 0 14px 34px -14px rgba(31, 58, 95, 0.55);
+}
+.phd-callout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.phd-callout::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 60%;
+  height: 180%;
+  background: var(--brass);
+  opacity: 0.16;
+  filter: blur(40px);
+  pointer-events: none;
+}
+.phd-icon-badge {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brass);
+  color: var(--navy-dark);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 5px rgba(166, 135, 60, 0.18);
+}
+.phd-copy { position: relative; z-index: 1; }
+.phd-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.phd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 0 rgba(166, 135, 60, 0.6);
+  animation: phd-pulse 2s infinite;
+}
+@keyframes phd-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(166, 135, 60, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(166, 135, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(166, 135, 60, 0); }
+}
+.phd-text { margin-top: 5px; font-size: 14px; color: rgba(255, 255, 255, 0.92); line-height: 1.55; max-width: 48ch; }
+
 /* ---------- Sections ---------- */
 section { padding: 88px 0; }
 .section-tight { padding: 64px 0; }

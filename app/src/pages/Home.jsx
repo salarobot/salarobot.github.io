@@ -47,11 +47,11 @@ export default function Home() {
             <h1 className="hero-name">{profile.name}</h1>
             <p className="hero-sub">{profile.summary}</p>
 
-            <div className="float-badge" style={{ position: "static", display: "inline-flex", marginTop: 22 }}>
-              <span className="ic"><GraduationCap size={16} strokeWidth={1.6} /></span>
-              <div>
-                <div className="tt">Looking ahead</div>
-                <div className="tv">{profile.seekingPhd}</div>
+            <div className="phd-callout">
+              <span className="phd-icon-badge"><GraduationCap size={20} strokeWidth={1.8} /></span>
+              <div className="phd-copy">
+                <div className="phd-kicker"><span className="phd-dot" />Looking Ahead</div>
+                <p className="phd-text">{profile.seekingPhd}</p>
               </div>
             </div>
 
