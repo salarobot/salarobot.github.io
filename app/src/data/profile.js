@@ -14,8 +14,8 @@ export const profile = {
   seekingPhd: "Actively seeking PhD opportunities in Reinforcement Learning, humanoid robotics, and embodied AI.",
   status: {
     label: "Current position",
-    title: "Graduate Researcher — Deep RL for Humanoid Robotics",
-    org: "Educational Robotics Center (ERC), NTNU",
+    title: "Graduate Researcher — Deep Reinforcement Learning for Humanoid Robotics",
+    org: "Educational Robotics Center (ERC) Lab, National Taiwan Normal University",
   },
 };
 

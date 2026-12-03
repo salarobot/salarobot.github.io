@@ -213,7 +213,11 @@ export default function Home() {
                   <div className="gh-profile-username"><Linkedin size={12} strokeWidth={1.8} /> LinkedIn</div>
                 </div>
               </div>
-              <p className="gh-profile-bio">{profile.tagline} — open to research collaboration, PhD opportunities, and professional networking.</p>
+              <div className="li-role">
+                <div className="li-role-title">{profile.status.title}</div>
+                <div className="li-role-org">{profile.status.org}</div>
+              </div>
+              <p className="gh-profile-bio">Open to research collaboration, PhD opportunities, and professional networking.</p>
               <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer" style={{ marginTop: 16, width: "100%", justifyContent: "center" }}>
                 <Linkedin size={15} strokeWidth={1.7} /> Connect on LinkedIn
               </a>
