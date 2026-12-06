@@ -41,6 +41,14 @@ export const researchInterests = [
   { title: "SLAM & Autonomous Navigation", desc: "Mapping, localization & planning." },
 ];
 
+export const pinboard = [
+  { image: "/images/pins/pin-portrait.png", label: "That's me", caption: "Robot-obsessed, coffee-powered" },
+  { image: "/images/pins/pin-robot.png", label: "Robot builder", caption: "Humanoids & embodied AI" },
+  { image: "/images/pins/pin-code.png", label: "Late-night coder", caption: "RL loops & a full mug" },
+  { image: "/images/pins/pin-curious.png", label: "Endlessly curious", caption: "Always chasing the next why" },
+  { image: "/images/pins/pin-hiker.png", label: "Trail hiker", caption: "Resetting off the lab bench" },
+];
+
 export const robots = [
   {
     name: "Unitree G1",

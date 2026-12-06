@@ -9,7 +9,7 @@ import RobotCard from "../components/RobotCard";
 import GithubPicker from "../components/GithubPicker";
 import GithubProfileCard from "../components/GithubProfileCard";
 import { useGithubProfiles } from "../hooks/useGithubProfiles";
-import { profile, researchInterests, featuredProjects, robots, videos, socials, references } from "../data/profile";
+import { profile, researchInterests, featuredProjects, robots, videos, socials, references, pinboard } from "../data/profile";
 
 const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
@@ -187,6 +187,28 @@ export default function Home() {
                   <div className="video-title">{v.title}</div>
                   <div className="video-date">{new Date(v.date).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}</div>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />Off the clock</div>
+              <h2 className="section-title">A few pins on my board</h2>
+            </div>
+          </div>
+          <div className="pinboard">
+            {pinboard.map((p) => (
+              <div className="pin-card" key={p.label}>
+                <div className="pin-img-wrap">
+                  <img src={p.image} alt={p.label} loading="lazy" />
+                </div>
+                <div className="pin-label">{p.label}</div>
+                <div className="pin-caption">{p.caption}</div>
               </div>
             ))}
           </div>
