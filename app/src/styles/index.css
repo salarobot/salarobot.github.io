@@ -356,7 +356,7 @@ svg { display: block; }
 .pin-curious { width: 108px; top: -7%; left: 30%; transform: rotate(-6deg); }
 .pin-robot { width: 62px; top: 34%; left: -13%; transform: rotate(-8deg); }
 .pin-computer { width: 60px; top: 56%; right: -11%; transform: rotate(7deg); }
-.pin-mountain { width: 84px; bottom: -6%; left: 10%; transform: rotate(5deg); }
+.pin-mountain { width: 68px; bottom: 2%; left: -13%; transform: rotate(5deg); }
 .pin-portrait { width: 58px; bottom: 16%; right: -12%; transform: rotate(9deg); }
 
 /* ---------- PhD callout ---------- */
