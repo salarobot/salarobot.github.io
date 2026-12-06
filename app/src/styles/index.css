@@ -349,7 +349,12 @@ svg { display: block; }
   position: absolute;
   z-index: 3;
   width: 72px;
-  filter: drop-shadow(0 6px 12px rgba(27, 27, 31, 0.22));
+  filter:
+    drop-shadow(1.6px 0 0 var(--brass))
+    drop-shadow(-1.6px 0 0 var(--brass))
+    drop-shadow(0 1.6px 0 var(--brass))
+    drop-shadow(0 -1.6px 0 var(--brass))
+    drop-shadow(0 6px 12px rgba(27, 27, 31, 0.28));
   transition: transform 0.2s ease;
 }
 .portrait-pin:hover { transform: scale(1.08) rotate(0deg) !important; }
