@@ -95,11 +95,6 @@ export default function Home() {
               </div>
             </div>
 
-            <img className="portrait-pin pin-curious" src="/images/pins/pin-curious.png" alt="Curious" />
-            <img className="portrait-pin pin-robot" src="/images/pins/pin-robot.png" alt="Robot builder" />
-            <img className="portrait-pin pin-computer" src="/images/pins/pin-computer.png" alt="Coder" />
-            <img className="portrait-pin pin-mountain" src="/images/pins/pin-mountain.png" alt="Hiker" />
-            <img className="portrait-pin pin-portrait" src="/images/pins/pin-portrait.png" alt="That's me" />
           </div>
         </div>
       </section>
