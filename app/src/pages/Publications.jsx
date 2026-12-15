@@ -1,49 +1,23 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Award, FileText, Mic, Sparkles, BookOpen, Landmark, CalendarDays, ArrowRight, ArrowUpRight, Layers,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { publications, service } from "../data/profile";
 
-const typeMeta = {
-  paper: { icon: FileText, label: "Paper" },
-  talk: { icon: Mic, label: "Talk" },
-};
+const typeLabel = { paper: "Paper", talk: "Talk" };
 
 const filters = [
-  { key: "all", label: "All", icon: Layers },
-  { key: "paper", label: "Papers", icon: FileText },
-  { key: "talk", label: "Talks", icon: Mic },
+  { key: "all", label: "All" },
+  { key: "paper", label: "Papers" },
+  { key: "talk", label: "Talks" },
 ];
 
-// "Author · Venue (…) · Mon YYYY" -> { lead, parts: [{ text, isDate }] }
+// "Author · Venue (…) · Mon YYYY" -> { lead, venue, date }
 const DATE_RE = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}$|^\d{4}$/;
 function parseMeta(meta) {
   const [lead, ...rest] = meta.split(" · ").map((s) => s.trim());
-  return { lead, parts: rest.map((text) => ({ text, isDate: DATE_RE.test(text) })) };
-}
-
-function badgeClass(badge) {
-  return `pb-badge pb-badge-${String(badge).toLowerCase()}`;
-}
-
-function MetaChips({ meta }) {
-  const { lead, parts } = parseMeta(meta);
-  return (
-    <>
-      <div className="pb-lead">{lead}</div>
-      {parts.length > 0 && (
-        <div className="pb-chips">
-          {parts.map((p) => (
-            <span className="pb-chip" key={p.text}>
-              {p.isDate ? <CalendarDays size={13} strokeWidth={1.7} /> : <Landmark size={13} strokeWidth={1.7} />}
-              {p.text}
-            </span>
-          ))}
-        </div>
-      )}
-    </>
-  );
+  const date = rest.find((r) => DATE_RE.test(r));
+  const venue = rest.filter((r) => r !== date).join(", ");
+  return { lead, venue, date };
 }
 
 function splitRole(text) {
@@ -51,6 +25,8 @@ function splitRole(text) {
   if (i === -1) return [text.replace(/\.$/, ""), ""];
   return [text.slice(0, i), text.slice(i + 2)];
 }
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export default function Publications() {
   const [filter, setFilter] = useState("all");
@@ -61,158 +37,100 @@ export default function Publications() {
     talk: publications.filter((p) => p.type === "talk").length,
   }), []);
 
-  const visible = publications.filter((p) => filter === "all" || p.type === filter);
-  const featured = visible.find((p) => p.featured);
-  const rest = visible.filter((p) => p !== featured);
-
-  const byYear = useMemo(() => {
-    const map = new Map();
-    rest.forEach((p) => {
-      if (!map.has(p.year)) map.set(p.year, []);
-      map.get(p.year).push(p);
-    });
-    return [...map.entries()].sort((a, b) => b[0] - a[0]);
-  }, [rest]);
-
-  const FeatIcon = featured ? (typeMeta[featured.type] || typeMeta.paper).icon : FileText;
+  const visible = useMemo(
+    () => publications
+      .filter((p) => filter === "all" || p.type === filter)
+      .sort((a, b) => Number(b.year) - Number(a.year)),
+    [filter],
+  );
 
   return (
     <div className="pb-page">
-      {/* ---------------- Hero ---------------- */}
-      <section className="pb-hero">
-        <div className="container">
-          <div className="pb-hero-kicker"><BookOpen size={14} strokeWidth={1.7} /> Publications</div>
-          <h1>Publications <span>&amp;</span> talks</h1>
-          <p>Peer-reviewed papers, conference talks, and academic service.</p>
-
-          <div className="pb-stats">
-            <div className="pb-stat">
-              <div className="pb-stat-num">{counts.paper}</div>
-              <div className="pb-stat-label"><FileText size={13} strokeWidth={1.7} /> Papers</div>
-            </div>
-            <div className="pb-stat">
-              <div className="pb-stat-num">{counts.talk}</div>
-              <div className="pb-stat-label"><Mic size={13} strokeWidth={1.7} /> Talks</div>
-            </div>
-            <div className="pb-stat">
-              <div className="pb-stat-num">{service.length}</div>
-              <div className="pb-stat-label"><Award size={13} strokeWidth={1.7} /> Service roles</div>
-            </div>
+      <header className="pb-head">
+        <div className="container pb-head-inner">
+          <div className="pb-eyebrow">Publications</div>
+          <h1>Publications &amp; talks</h1>
+          <p className="pb-subtitle">Peer-reviewed papers, conference talks, and academic service.</p>
+          <div className="pb-rule" aria-hidden="true"><span /></div>
+          <div className="pb-summary">
+            <span>{plural(counts.paper, "paper")}</span>
+            <i aria-hidden="true" />
+            <span>{plural(counts.talk, "talk")}</span>
+            <i aria-hidden="true" />
+            <span>{plural(service.length, "service role")}</span>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* ---------------- Filter bar ---------------- */}
-      <div className="pb-filterbar">
-        <div className="container pb-filterbar-inner">
-          <div className="pb-seg" role="tablist" aria-label="Filter publications">
+      <section className="pb-list-wrap">
+        <div className="container pb-narrow">
+          <nav className="pb-tabs" role="tablist" aria-label="Filter publications">
             {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
                 role="tab"
                 aria-selected={filter === f.key}
-                className={`pb-seg-btn ${filter === f.key ? "active" : ""}`}
+                className={`pb-tab ${filter === f.key ? "active" : ""}`}
                 onClick={() => setFilter(f.key)}
               >
-                <f.icon size={14} strokeWidth={1.7} /> {f.label}
-                <span className="pb-seg-count">{counts[f.key]}</span>
+                {f.label}<sup>{counts[f.key]}</sup>
               </button>
             ))}
-          </div>
-        </div>
-      </div>
+          </nav>
 
-      {/* ---------------- Spotlight + timeline ---------------- */}
-      <section className="pb-main">
-        <div className="container">
-          {featured && (
-            <article className="pb-spotlight">
-              <div className="pb-spot-year" aria-hidden="true">{featured.year}</div>
-              <div className="pb-spot-body">
-                <div className="pb-spot-top">
-                  <span className="pb-spot-kicker"><Sparkles size={13} strokeWidth={1.8} /> Latest publication</span>
-                  {featured.badge && <span className={`${badgeClass(featured.badge)} pb-badge-lg`}>{featured.badge}</span>}
-                </div>
-                <h2 className="pb-spot-title">{featured.title}</h2>
-                <MetaChips meta={featured.meta} />
-                <div className="pb-spot-type"><FeatIcon size={14} strokeWidth={1.7} /> {(typeMeta[featured.type] || typeMeta.paper).label} · {featured.year}</div>
-              </div>
-            </article>
-          )}
-
-          {byYear.length > 0 && (
-            <div className="pb-timeline">
-              {byYear.map(([year, items]) => (
-                <div className="pb-year-group" key={year}>
-                  <div className="pb-year-label"><span>{year}</span></div>
-                  <div className="pb-year-items">
-                    {items.map((p) => {
-                      const { icon: Icon, label } = typeMeta[p.type] || typeMeta.paper;
-                      return (
-                        <article className="pb-card" key={p.title}>
-                          <span className="pb-dot" aria-hidden="true" />
-                          <div className="pb-card-top">
-                            <span className="pb-type"><Icon size={13} strokeWidth={1.7} /> {label}</span>
-                            {p.badge && <span className={badgeClass(p.badge)}>{p.badge}</span>}
-                          </div>
-                          <h3 className="pb-card-title">{p.title}</h3>
-                          <MetaChips meta={p.meta} />
-                        </article>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ---------------- Service ---------------- */}
-      <section className="pb-service">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span className="dash" />Academic service</div>
-              <h2 className="section-title">Reviewing &amp; community</h2>
-            </div>
-          </div>
-          <div className="pb-service-grid">
-            {service.map((s, i) => {
-              const [role, detail] = splitRole(s);
+          <ol className="pb-list">
+            {visible.map((p) => {
+              const { lead, venue, date } = parseMeta(p.meta);
               return (
-                <div className="pb-service-card" key={s}>
-                  <div className="pb-service-top">
-                    <span className="pb-service-ic"><Award size={17} strokeWidth={1.6} /></span>
-                    <span className="pb-service-no">{String(i + 1).padStart(2, "0")}</span>
+                <li className={`pb-entry ${p.featured ? "pb-entry-featured" : ""}`} key={p.title}>
+                  <div className="pb-entry-year">{p.year}</div>
+                  <div className="pb-entry-body">
+                    <div className="pb-entry-tags">
+                      <span>{typeLabel[p.type] || "Paper"}</span>
+                      {p.badge && p.badge.toLowerCase() !== (typeLabel[p.type] || "").toLowerCase() && <span className={`pb-status pb-status-${String(p.badge).toLowerCase()}`}>{p.badge}</span>}
+                      {p.featured && <span className="pb-latest">Latest</span>}
+                    </div>
+                    <h2 className="pb-entry-title">{p.title}</h2>
+                    <div className="pb-entry-lead">{lead}</div>
+                    {(venue || date) && (
+                      <div className="pb-entry-venue">
+                        {venue && <em>{venue}</em>}
+                        {venue && date && <span className="pb-sep">·</span>}
+                        {date && <span>{date}</span>}
+                      </div>
+                    )}
                   </div>
-                  <div className="pb-service-role">{role}</div>
-                  {detail && <div className="pb-service-detail">{detail}</div>}
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* ---------------- CTA ---------------- */}
-      <section className="pb-cta-wrap">
-        <div className="container">
-          <div className="contact-band">
-            <div className="contact-band-inner">
-              <div>
-                <h2 style={{ fontSize: 28 }}>Want to collaborate or review a draft?</h2>
-                <p style={{ marginTop: 12, maxWidth: "52ch" }}>
-                  I'm open to joint papers, benchmarks and research discussions in reinforcement learning and humanoid robotics.
-                </p>
-              </div>
-              <div className="contact-links">
-                <Link className="btn btn-primary" to="/contact">Get in touch <ArrowRight size={15} strokeWidth={1.8} /></Link>
-                <Link className="btn btn-ghost" to="/projects">See the code <ArrowUpRight size={15} strokeWidth={1.8} /></Link>
-              </div>
-            </div>
-          </div>
+      <section className="pb-service">
+        <div className="container pb-narrow">
+          <div className="pb-eyebrow">Academic service</div>
+          <h2 className="pb-h2">Reviewing &amp; community</h2>
+          <ul className="pb-service-list">
+            {service.map((s) => {
+              const [role, detail] = splitRole(s);
+              return (
+                <li key={s}>
+                  <span className="pb-service-role">{role}</span>
+                  {detail && <span className="pb-service-detail">{detail}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="pb-close">
+        <div className="container pb-narrow">
+          <div className="pb-orn" aria-hidden="true">❦</div>
+          <p>Interested in collaborating, or have a question about this work?</p>
+          <Link className="pb-link" to="/contact">Get in touch <ArrowRight size={14} strokeWidth={1.7} /></Link>
         </div>
       </section>
     </div>
