@@ -1,88 +1,235 @@
-import { useState } from "react";
-import { Send, Globe, Github, Check, Mail } from "lucide-react";
-import { profile, socials } from "../data/profile";
-import { socialIconMap } from "../components/icons";
+import { useEffect, useRef, useState } from "react";
+import {
+  Mail, Linkedin, Github, Youtube, MessageCircle, MapPin, Clock, Copy, Check,
+  ArrowUpRight, Send, GraduationCap, Users, BrainCircuit, Bot, Boxes, Briefcase,
+} from "lucide-react";
 import GithubPicker from "../components/GithubPicker";
-import PageBanner from "../components/PageBanner";
+import { profile, socials } from "../data/profile";
 
-const topics = ["Reinforcement Learning", "Humanoid Robotics", "Sim-to-Real Transfer", "PhD Opportunities", "Research Collaboration"];
+const topics = [
+  { key: "PhD Opportunities", icon: GraduationCap, desc: "Positions, labs, and supervision in RL, humanoids, and embodied AI." },
+  { key: "Research Collaboration", icon: Users, desc: "Joint projects, papers, benchmarks, and shared experiments." },
+  { key: "Reinforcement Learning", icon: BrainCircuit, desc: "Reward design, PPO/SAC, curriculum learning, policy evaluation." },
+  { key: "Humanoid Robotics", icon: Bot, desc: "Locomotion, push recovery, and bimanual manipulation." },
+  { key: "Sim-to-Real Transfer", icon: Boxes, desc: "Domain randomization, robustness, and moving policies to hardware." },
+];
 
-function CopyPill({ s }) {
+const social = (key) => socials.find((s) => s.key === key);
+
+function useCopy(text) {
   const [copied, setCopied] = useState(false);
-  const Icon = copied ? Check : socialIconMap[s.icon];
-
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(s.value);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1600);
     } catch {
       // clipboard unavailable; no-op
     }
   };
+  return [copied, copy];
+}
 
+function useTaipeiTime() {
+  const fmt = () =>
+    new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Taipei" }).format(new Date());
+  const [time, setTime] = useState(fmt);
+  useEffect(() => {
+    const id = setInterval(() => setTime(fmt()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
+function CopyEmail({ className }) {
+  const [copied, copy] = useCopy(profile.email);
   return (
-    <button type="button" className="social-pill" onClick={copy} title="Click to copy">
-      <span className="sp-ic"><Icon size={15} strokeWidth={1.6} /></span>
-      <span>
-        <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.label}</div>
-        <div>{copied ? "Copied!" : s.value}</div>
+    <button type="button" className={className} onClick={copy}>
+      {copied ? <Check size={15} strokeWidth={1.9} /> : <Copy size={15} strokeWidth={1.8} />}
+      {copied ? "Copied!" : "Copy email"}
+    </button>
+  );
+}
+
+function ChannelBody({ icon: Icon, label, value, hint, hintIcon: HintIcon }) {
+  return (
+    <>
+      <span className="ct-ch-ic"><Icon size={18} strokeWidth={1.6} /></span>
+      <span className="ct-ch-text">
+        <span className="ct-ch-label">{label}</span>
+        <span className="ct-ch-value">{value}</span>
       </span>
+      <span className="ct-ch-hint"><span className="ct-ch-hint-text">{hint}</span><HintIcon size={14} strokeWidth={1.8} /></span>
+    </>
+  );
+}
+
+function DiscordChannel() {
+  const d = social("discord");
+  const [copied, copy] = useCopy(d.value);
+  return (
+    <button type="button" className="ct-channel" onClick={copy} title="Click to copy Discord username">
+      <ChannelBody
+        icon={MessageCircle}
+        label="Discord"
+        value={d.value}
+        hint={copied ? "Copied" : "Copy"}
+        hintIcon={copied ? Check : Copy}
+      />
     </button>
   );
 }
 
 export default function Contact() {
+  const time = useTaipeiTime();
+  const formRef = useRef(null);
+  const [topic, setTopic] = useState(topics[0].key);
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+
+  const pickTopic = (key) => {
+    setTopic(key);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const subject = `[${topic}]${name.trim() ? ` ${name.trim()}` : ""}`;
+  const body = `${message.trim()}${name.trim() ? `\n\n— ${name.trim()}` : ""}`;
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  const linkedin = social("linkedin");
+  const youtube = social("youtube");
+
   return (
-    <div>
-      <section className="page-hero">
-        <PageBanner icon={Mail} />
+    <div className="ct-page">
+      {/* ---------------- Hero ---------------- */}
+      <section className="ct-hero">
+        <div className="container ct-hero-inner">
+          <div className="ct-hero-copy">
+            <div className="ct-open"><span className="ct-open-dot" />Open to PhD opportunities &amp; collaboration</div>
+            <h1>
+              Let's talk <em>robots</em>, learning &amp; research.
+            </h1>
+            <p>
+              Whether it's a PhD position, a collaboration, or a question about reinforcement learning for humanoids —
+              send a message and I'll get back to you.
+            </p>
+            <div className="ct-hero-actions">
+              <a className="ct-btn ct-btn-solid" href={`mailto:${profile.email}`}>
+                <Mail size={16} strokeWidth={1.8} /> {profile.email}
+              </a>
+              <CopyEmail className="ct-btn ct-btn-line" />
+            </div>
+          </div>
+
+          <aside className="ct-id-card" aria-label="Profile">
+            <img src={profile.photo} alt={profile.name} />
+            <div className="ct-id-body">
+              <div className="ct-id-name">{profile.name}</div>
+              <div className="ct-id-role"><Briefcase size={13} strokeWidth={1.7} /> {profile.status.title}</div>
+              <div className="ct-id-org">{profile.status.org}</div>
+              <div className="ct-id-meta">
+                <span><MapPin size={13} strokeWidth={1.7} /> {profile.location}</span>
+                <span><Clock size={13} strokeWidth={1.7} /> {time} local</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* ---------------- Topics ---------------- */}
+      <section className="ct-topics">
         <div className="container">
-          <div className="section-kicker"><span className="dash" />Contact</div>
-          <h1>Let's get in touch</h1>
-          <p>I'm always open to discussing robot learning, humanoid control, and research collaboration.</p>
-          <div className="project-tags" style={{ marginTop: 20 }}>
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />Start a conversation</div>
+              <h2 className="section-title">What would you like to talk about?</h2>
+            </div>
+          </div>
+          <div className="ct-topic-grid">
             {topics.map((t) => (
-              <span className="tag" key={t}>{t}</span>
+              <button
+                type="button"
+                key={t.key}
+                className={`ct-topic ${topic === t.key ? "active" : ""}`}
+                onClick={() => pickTopic(t.key)}
+                aria-pressed={topic === t.key}
+              >
+                <span className="ct-topic-ic"><t.icon size={18} strokeWidth={1.6} /></span>
+                <span className="ct-topic-title">{t.key}</span>
+                <span className="ct-topic-desc">{t.desc}</span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="container" style={{ maxWidth: 820 }}>
-          <div className="card" style={{ padding: 40 }}>
-            <div className="skill-label" style={{ marginBottom: 18 }}>
-              <span className="sk-ic"><Globe size={14} strokeWidth={1.6} /></span> Channels
-            </div>
-            <div className="social-grid">
-              <GithubPicker className="social-pill">
-                <span className="sp-ic"><Github size={15} strokeWidth={1.6} /></span>
-                <span>
-                  <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>GitHub</div>
-                  <div>Choose an account</div>
-                </span>
-              </GithubPicker>
-              {socials.map((s) => {
-                const Icon = socialIconMap[s.icon];
-                if (!s.href) return <CopyPill key={s.key} s={s} />;
-                return (
-                  <a key={s.key} className="social-pill" href={s.href} target="_blank" rel="noreferrer">
-                    <span className="sp-ic"><Icon size={15} strokeWidth={1.6} /></span>
-                    <span>
-                      <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "var(--mono)", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.label}</div>
-                      <div>{s.value}</div>
-                    </span>
-                  </a>
-                );
-              })}
+      {/* ---------------- Form + channels ---------------- */}
+      <section className="ct-main">
+        <div className="container ct-main-grid">
+          <div className="ct-form-card" ref={formRef}>
+            <div className="ct-card-kicker">Send a message</div>
+            <h3>Write to me directly</h3>
+            <p className="ct-muted">
+              This opens your email app with everything filled in — no accounts, no forms sent to third parties.
+            </p>
+
+            <label className="ct-field">
+              <span>Your name</span>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Doe" autoComplete="name" />
+            </label>
+
+            <div className="ct-field">
+              <span>Topic</span>
+              <div className="ct-chips">
+                {topics.map((t) => (
+                  <button
+                    type="button"
+                    key={t.key}
+                    className={`ct-chip ${topic === t.key ? "active" : ""}`}
+                    onClick={() => setTopic(t.key)}
+                  >
+                    {t.key}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div style={{ marginTop: 34 }}>
-              <a className="btn btn-primary" href={`mailto:${profile.email}`}>
-                <Send size={15} strokeWidth={1.7} /> Email me
+            <label className="ct-field">
+              <span>Message</span>
+              <textarea
+                rows={6}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Hi Salar, I'd like to talk about…"
+              />
+            </label>
+
+            <div className="ct-form-actions">
+              <a className="ct-btn ct-btn-solid ct-btn-navy" href={mailto}>
+                <Send size={15} strokeWidth={1.8} /> Open in email app
               </a>
+              <CopyEmail className="ct-btn ct-btn-line ct-btn-line-dark" />
             </div>
+          </div>
+
+          <div className="ct-channels">
+            <div className="ct-card-kicker">Or find me here</div>
+            <a className="ct-channel" href={`mailto:${profile.email}`}>
+              <ChannelBody icon={Mail} label="Email" value={profile.email} hint="Write" hintIcon={ArrowUpRight} />
+            </a>
+            <a className="ct-channel" href={linkedin.href} target="_blank" rel="noreferrer">
+              <ChannelBody icon={Linkedin} label="LinkedIn" value={linkedin.value} hint="Connect" hintIcon={ArrowUpRight} />
+            </a>
+            <GithubPicker className="ct-channel">
+              <ChannelBody icon={Github} label="GitHub" value={profile.githubAccounts.map((u) => `@${u}`).join(" · ")} hint="Choose" hintIcon={ArrowUpRight} />
+            </GithubPicker>
+            <a className="ct-channel" href={youtube.href} target="_blank" rel="noreferrer">
+              <ChannelBody icon={Youtube} label="YouTube" value={youtube.value} hint="Watch" hintIcon={ArrowUpRight} />
+            </a>
+            <DiscordChannel />
           </div>
         </div>
       </section>
