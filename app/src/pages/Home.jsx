@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map,
-  GraduationCap, ArrowRight, ArrowUpRight, FileText, Github, Linkedin, MessageCircle, Check, Briefcase,
+  GraduationCap, ArrowRight, ArrowUpRight, FileText, Github, Linkedin, Check, Briefcase,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import RobotCard from "../components/RobotCard";
 import GithubPicker from "../components/GithubPicker";
+import DiscordIcon from "../components/DiscordIcon";
 import GithubProfileCard from "../components/GithubProfileCard";
 import { useGithubProfiles } from "../hooks/useGithubProfiles";
 import { profile, researchInterests, featuredProjects, robots, videos, socials, references, education } from "../data/profile";
@@ -29,7 +30,7 @@ function DiscordButton({ className }) {
 
   return (
     <button type="button" className={className} onClick={copy} title="Click to copy Discord username">
-      {copied ? <Check size={15} strokeWidth={1.8} /> : <MessageCircle size={15} strokeWidth={1.8} />}
+      {copied ? <Check size={15} strokeWidth={1.8} /> : <DiscordIcon size={15} />}
       {copied ? "Copied!" : "Discord"}
     </button>
   );

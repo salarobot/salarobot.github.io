@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Mail, Linkedin, Github, Youtube, MessageCircle, MapPin, Clock, Copy, Check,
+  Mail, Linkedin, Github, Youtube, MapPin, Clock, Copy, Check,
   ArrowUpRight, Send, GraduationCap, Users, BrainCircuit, Bot, Boxes, Briefcase,
 } from "lucide-react";
 import GithubPicker from "../components/GithubPicker";
+import DiscordIcon from "../components/DiscordIcon";
 import { profile, socials } from "../data/profile";
 
 const topics = [
@@ -73,7 +74,7 @@ function DiscordChannel() {
   return (
     <button type="button" className="ct-channel" onClick={copy} title="Click to copy Discord username">
       <ChannelBody
-        icon={MessageCircle}
+        icon={DiscordIcon}
         label="Discord"
         value={d.value}
         hint={copied ? "Copied" : "Copy"}

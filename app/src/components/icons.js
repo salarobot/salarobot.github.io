@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail, MapPin, Youtube, MessageCircle } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Youtube } from "lucide-react";
+import DiscordIcon from "./DiscordIcon";
 
 export const socialIconMap = {
   github: Github,
@@ -6,5 +7,5 @@ export const socialIconMap = {
   mail: Mail,
   "map-pin": MapPin,
   youtube: Youtube,
-  discord: MessageCircle,
+  discord: DiscordIcon,
 };
