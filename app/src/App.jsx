@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
@@ -6,7 +6,7 @@ import Home from "./pages/Home";
 import Research from "./pages/Research";
 import Projects from "./pages/Projects";
 import Publications from "./pages/Publications";
-import CV from "./pages/CV";
+import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Videos from "./pages/Videos";
 import Resume from "./pages/Resume";
@@ -29,7 +29,8 @@ export default function App() {
         <Route path="/research" element={<Research />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/publications" element={<Publications />} />
-        <Route path="/cv" element={<CV />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/cv" element={<Navigate to="/about" replace />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/videos" element={<Videos />} />
         <Route path="/contact" element={<Contact />} />

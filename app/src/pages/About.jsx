@@ -1,12 +1,9 @@
 import { Link } from "react-router-dom";
-import { Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award, Mail, Phone, UserRound, FileText } from "lucide-react";
+import { Briefcase, GraduationCap, Award, Languages as LangIcon, UserRound, Mail, Phone, FileText, UserCheck } from "lucide-react";
 import {
   profile,
   education,
   experience,
-  teaching,
-  skills,
-  additionalProjects,
   tests,
   languages,
   references,
@@ -14,42 +11,88 @@ import {
 import FlagChip from "../components/FlagChip";
 import PageBanner from "../components/PageBanner";
 
-const skillIcons = [Code2, BrainCircuit, Target, Bot, Compass, Wrench];
+const sections = [
+  { id: "experience", label: "Research experience", icon: Briefcase },
+  { id: "education", label: "Education", icon: GraduationCap },
+  { id: "credentials", label: "Tests, certifications & languages", icon: Award },
+  { id: "references", label: "References", icon: UserCheck },
+];
 
-export default function CV() {
+function jumpTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function Timeline({ items, icon: Icon, titleKey }) {
+  return (
+    <div className="timeline">
+      {items.map((e) => (
+        <div className={`t-item ${e.current ? "current" : ""}`} key={e[titleKey]}>
+          <div className="t-icon"><Icon size={15} strokeWidth={1.6} /></div>
+          <div className="t-row">
+            <div className="t-role">{e[titleKey]}</div>
+            <div className="t-date">{e.date}</div>
+          </div>
+          <div className="t-org">{e.org}</div>
+          <ul className="t-list">
+            {e.details.map((d) => <li key={d}>{d}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function About() {
   return (
     <div>
       <section className="page-hero">
-        <PageBanner icon={FileText} />
+        <PageBanner icon={UserRound} />
         <div className="container">
-          <div className="section-kicker"><span className="dash" />Curriculum Vitae</div>
-          <h1>Experience &amp; education</h1>
-          <p>Research roles, teaching, technical skills, and full academic record.</p>
-          <Link className="btn btn-primary" to="/resume" style={{ marginTop: 22 }}>
-            <FileText size={15} strokeWidth={1.7} /> View full PDF
-          </Link>
+          <div className="section-kicker"><span className="dash" />About</div>
+          <h1>Background &amp; credentials</h1>
+          <p>
+            Research experience, academic record, test scores, languages, and the people who can speak to my work.
+          </p>
+
+          <div className="about-actions">
+            <Link className="btn btn-primary" to="/resume">
+              <FileText size={15} strokeWidth={1.7} /> View full CV (PDF)
+            </Link>
+            <Link className="btn btn-outline-dark" to="/contact">
+              <Mail size={15} strokeWidth={1.7} /> Get in touch
+            </Link>
+          </div>
+
           <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
             <div className="stat">
               <div className="num">{experience.length}</div>
-              <div className="label">Roles</div>
+              <div className="label">Research Roles</div>
             </div>
             <div className="stat">
               <div className="num">{education.length}</div>
               <div className="label">Degrees</div>
             </div>
             <div className="stat">
-              <div className="num">{teaching.length}</div>
-              <div className="label">Courses Taught</div>
+              <div className="num">{languages.length}</div>
+              <div className="label">Languages</div>
             </div>
             <div className="stat">
               <div className="num">{references.length}</div>
               <div className="label">References</div>
             </div>
           </div>
+
+          <div className="about-jump" role="navigation" aria-label="Jump to section">
+            {sections.map((s) => (
+              <button key={s.id} type="button" className="jump-chip" onClick={() => jumpTo(s.id)}>
+                <s.icon size={13} strokeWidth={1.7} /> {s.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section id="experience" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="section-head">
             <div>
@@ -57,25 +100,11 @@ export default function CV() {
               <h2 className="section-title">Research experience</h2>
             </div>
           </div>
-          <div className="timeline">
-            {experience.map((e) => (
-              <div className={`t-item ${e.current ? "current" : ""}`} key={e.role}>
-                <div className="t-icon"><Briefcase size={15} strokeWidth={1.6} /></div>
-                <div className="t-row">
-                  <div className="t-role">{e.role}</div>
-                  <div className="t-date">{e.date}</div>
-                </div>
-                <div className="t-org">{e.org}</div>
-                <ul className="t-list">
-                  {e.details.map((d) => <li key={d}>{d}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <Timeline items={experience} icon={Briefcase} titleKey="role" />
         </div>
       </section>
 
-      <section className="section-tight">
+      <section id="education" className="section-tight">
         <div className="container">
           <div className="section-head">
             <div>
@@ -83,89 +112,11 @@ export default function CV() {
               <h2 className="section-title">Education</h2>
             </div>
           </div>
-          <div className="timeline">
-            {education.map((e) => (
-              <div className="t-item" key={e.degree}>
-                <div className="t-icon"><GraduationCap size={15} strokeWidth={1.6} /></div>
-                <div className="t-row">
-                  <div className="t-role">{e.degree}</div>
-                  <div className="t-date">{e.date}</div>
-                </div>
-                <div className="t-org">{e.org}</div>
-                <ul className="t-list">
-                  {e.details.map((d) => <li key={d}>{d}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <Timeline items={education} icon={GraduationCap} titleKey="degree" />
         </div>
       </section>
 
-      <section>
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span className="dash" />Teaching</div>
-              <h2 className="section-title">Teaching &amp; academic service</h2>
-            </div>
-          </div>
-          <div className="timeline">
-            {teaching.map((t) => (
-              <div className="t-item" key={t.title}>
-                <div className="t-icon"><School size={15} strokeWidth={1.6} /></div>
-                <div className="t-row">
-                  <div className="t-role" style={{ fontSize: 15 }}>{t.title}</div>
-                  <div className="t-date">{t.date}</div>
-                </div>
-                <div className="t-org">{t.org}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-tight">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span className="dash" />Toolkit</div>
-              <h2 className="section-title">Technical skills</h2>
-            </div>
-          </div>
-          <div className="card" style={{ padding: "6px 28px" }}>
-            {skills.map((s, i) => {
-              const Icon = skillIcons[i % skillIcons.length];
-              return (
-                <div className="skill-row" key={s.label}>
-                  <div className="skill-label"><span className="sk-ic"><Icon size={14} strokeWidth={1.6} /></span>{s.label}</div>
-                  <div className="skill-value">{s.value}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span className="dash" />Beyond robotics</div>
-              <h2 className="section-title">Additional AI &amp; research projects</h2>
-            </div>
-          </div>
-          <div className="grid-2">
-            {additionalProjects.map((a) => (
-              <div className="card interest-card" key={a.label}>
-                <h4>{a.label}</h4>
-                <p>{a.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-tight">
+      <section id="credentials">
         <div className="container">
           <div className="section-head">
             <div>
@@ -202,7 +153,7 @@ export default function CV() {
         </div>
       </section>
 
-      <section className="section-tight">
+      <section id="references" className="section-tight">
         <div className="container">
           <div className="section-head">
             <div>
@@ -219,7 +170,8 @@ export default function CV() {
                   <div className="icon-wrap"><UserRound size={18} strokeWidth={1.6} /></div>
                 )}
                 <h4>{r.name}</h4>
-                <p style={{ marginTop: 6, textAlign: "left" }}>
+                <span className="collab-relation" style={{ display: "inline-block", marginTop: 8 }}>{r.relation}</span>
+                <p style={{ marginTop: 8, textAlign: "left" }}>
                   {r.title}<br />
                   {r.dept}<br />
                   {r.org}
