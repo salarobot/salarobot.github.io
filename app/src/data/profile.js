@@ -2,7 +2,6 @@ export const profile = {
   name: "Salar Mokhtari Laleh",
   tagline: "RL, Deep RL & Robotics",
   location: "Taipei, Taiwan",
-  phone: "+886 (921) 110-193",
   email: "salarmokhtari0@gmail.com",
   website: "salarobot.github.io",
   githubAccounts: ["salarobot", "salarrobot"],
@@ -24,7 +23,6 @@ export const socials = [
   { key: "youtube", icon: "youtube", label: "YouTube", value: "@salarmokhtariL", href: "https://www.youtube.com/@salarmokhtariL" },
   { key: "discord", icon: "discord", label: "Discord", value: "salar_mokhtari3886", href: null },
   { key: "email", icon: "mail", label: "Email", value: "salarmokhtari0@gmail.com", href: "mailto:salarmokhtari0@gmail.com" },
-  { key: "phone", icon: "phone", label: "Phone", value: "+886 (921) 110-193", href: "tel:+886921110193" },
   { key: "location", icon: "map-pin", label: "Location", value: "Taipei, Taiwan", href: null },
 ];
 
