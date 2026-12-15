@@ -1030,24 +1030,3 @@ section { padding: 88px 0; }
 }
 .resume-note { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
 .resume-note a { color: var(--navy); text-decoration: underline; }
-
-/* ---------- About page ---------- */
-.about-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-.about-jump { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
-.jump-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-.jump-chip:hover { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
-section[id] { scroll-margin-top: 84px; }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, UserRound, Mail, Menu, X } from "lucide-react";
+import { Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, Menu, X } from "lucide-react";
 import { profile } from "../data/profile";
 import Logo from "./Logo";
 
@@ -9,7 +9,6 @@ const links = [
   { to: "/research", label: "Research", icon: FlaskConical },
   { to: "/projects", label: "Projects", icon: FolderGit2 },
   { to: "/publications", label: "Publications", icon: BookOpen },
-  { to: "/about", label: "About", icon: UserRound },
   { to: "/contact", label: "Contact", icon: Mail },
 ];
 

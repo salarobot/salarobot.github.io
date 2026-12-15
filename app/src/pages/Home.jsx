@@ -9,7 +9,7 @@ import RobotCard from "../components/RobotCard";
 import GithubPicker from "../components/GithubPicker";
 import GithubProfileCard from "../components/GithubProfileCard";
 import { useGithubProfiles } from "../hooks/useGithubProfiles";
-import { profile, researchInterests, featuredProjects, robots, videos, socials, references } from "../data/profile";
+import { profile, researchInterests, featuredProjects, robots, videos, socials, references, education } from "../data/profile";
 
 const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
@@ -118,6 +118,32 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <div className="section-kicker"><span className="dash" />Academic record</div>
+              <h2 className="section-title">Education</h2>
+            </div>
+          </div>
+          <div className="timeline">
+            {education.map((e) => (
+              <div className="t-item" key={e.degree}>
+                <div className="t-icon"><GraduationCap size={15} strokeWidth={1.6} /></div>
+                <div className="t-row">
+                  <div className="t-role">{e.degree}</div>
+                  <div className="t-date">{e.date}</div>
+                </div>
+                <div className="t-org">{e.org}</div>
+                <ul className="t-list">
+                  {e.details.map((d) => <li key={d}>{d}</li>)}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
