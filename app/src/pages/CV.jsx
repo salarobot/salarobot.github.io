@@ -25,7 +25,7 @@ export default function CV() {
           <div className="section-kicker"><span className="dash" />Curriculum Vitae</div>
           <h1>Experience &amp; education</h1>
           <p>Research roles, teaching, technical skills, and full academic record.</p>
-          <Link className="btn btn-primary" to="/resume" target="_blank" rel="noreferrer" style={{ marginTop: 22 }}>
+          <Link className="btn btn-primary" to="/resume" style={{ marginTop: 22 }}>
             <FileText size={15} strokeWidth={1.7} /> View full PDF
           </Link>
           <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>

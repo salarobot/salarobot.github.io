@@ -53,7 +53,7 @@ export default function NavBar() {
               {l.label}
             </NavLink>
           ))}
-          <NavLink to="/resume" target="_blank" rel="noreferrer" className="btn nav-cta">
+          <NavLink to="/resume" className="btn nav-cta">
             <FileText size={14} strokeWidth={1.8} /> View CV
           </NavLink>
         </nav>
@@ -82,7 +82,7 @@ export default function NavBar() {
               {l.label}
             </NavLink>
           ))}
-          <NavLink to="/resume" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ marginTop: 10 }}>
+          <NavLink to="/resume" className="btn btn-primary" style={{ marginTop: 10 }}>
             <FileText size={15} strokeWidth={1.8} /> View CV
           </NavLink>
         </nav>

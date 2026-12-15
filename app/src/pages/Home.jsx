@@ -60,7 +60,7 @@ export default function Home() {
             </div>
 
             <div className="hero-actions">
-              <Link className="btn btn-primary" to="/resume" target="_blank" rel="noreferrer">
+              <Link className="btn btn-primary" to="/resume">
                 <FileText size={15} strokeWidth={1.8} /> View CV
               </Link>
               <Link className="btn btn-ghost" to="/research">
