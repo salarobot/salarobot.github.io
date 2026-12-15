@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, ArrowDown, Menu, X } from "lucide-react";
+import { Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, Menu, X } from "lucide-react";
 import { profile } from "../data/profile";
 import Logo from "./Logo";
 
@@ -53,9 +53,9 @@ export default function NavBar() {
               {l.label}
             </NavLink>
           ))}
-          <a href={profile.cvPath} target="_blank" rel="noreferrer" className="btn nav-cta">
-            <ArrowDown size={14} strokeWidth={1.8} /> CV
-          </a>
+          <NavLink to="/resume" target="_blank" rel="noreferrer" className="btn nav-cta">
+            <FileText size={14} strokeWidth={1.8} /> View CV
+          </NavLink>
         </nav>
 
         <button
@@ -82,9 +82,9 @@ export default function NavBar() {
               {l.label}
             </NavLink>
           ))}
-          <a href={profile.cvPath} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ marginTop: 10 }}>
-            <ArrowDown size={15} strokeWidth={1.8} /> Download CV
-          </a>
+          <NavLink to="/resume" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ marginTop: 10 }}>
+            <FileText size={15} strokeWidth={1.8} /> View CV
+          </NavLink>
         </nav>
       </div>
     </header>

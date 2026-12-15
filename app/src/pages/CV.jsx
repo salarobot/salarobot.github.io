@@ -1,4 +1,5 @@
-import { Download, Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award, Mail, Phone, UserRound, FileText } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Briefcase, GraduationCap, School, Wrench, Code2, BrainCircuit, Target, Bot, Compass, Languages as LangIcon, Award, Mail, Phone, UserRound, FileText } from "lucide-react";
 import {
   profile,
   education,
@@ -24,9 +25,9 @@ export default function CV() {
           <div className="section-kicker"><span className="dash" />Curriculum Vitae</div>
           <h1>Experience &amp; education</h1>
           <p>Research roles, teaching, technical skills, and full academic record.</p>
-          <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer" style={{ marginTop: 22 }}>
-            <Download size={15} strokeWidth={1.7} /> Download full PDF
-          </a>
+          <Link className="btn btn-primary" to="/resume" target="_blank" rel="noreferrer" style={{ marginTop: 22 }}>
+            <FileText size={15} strokeWidth={1.7} /> View full PDF
+          </Link>
           <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
             <div className="stat">
               <div className="num">{experience.length}</div>

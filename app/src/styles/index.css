@@ -1001,3 +1001,32 @@ section { padding: 88px 0; }
   .badge-top-left, .badge-bottom-right { position: static; }
   .grid-robots { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- Resume viewer ---------- */
+.resume-page { padding: 36px 0 56px; }
+.resume-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.resume-title { font-size: 28px; margin-top: 8px; }
+.resume-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.resume-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(27, 27, 31, 0.08);
+}
+.resume-frame iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 560px;
+  border: 0;
+}
+.resume-note { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
+.resume-note a { color: var(--navy); text-decoration: underline; }

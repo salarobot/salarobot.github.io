@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map,
-  GraduationCap, ArrowRight, ArrowUpRight, Download, Github, Linkedin, MessageCircle, Check, Briefcase,
+  GraduationCap, ArrowRight, ArrowUpRight, FileText, Github, Linkedin, MessageCircle, Check, Briefcase,
 } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import RobotCard from "../components/RobotCard";
@@ -60,9 +60,9 @@ export default function Home() {
             </div>
 
             <div className="hero-actions">
-              <a className="btn btn-primary" href={profile.cvPath} target="_blank" rel="noreferrer">
-                <Download size={15} strokeWidth={1.8} /> Download CV
-              </a>
+              <Link className="btn btn-primary" to="/resume" target="_blank" rel="noreferrer">
+                <FileText size={15} strokeWidth={1.8} /> View CV
+              </Link>
               <Link className="btn btn-ghost" to="/research">
                 Research profile <ArrowRight size={15} strokeWidth={1.8} />
               </Link>
