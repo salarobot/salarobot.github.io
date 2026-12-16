@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 
 // Elements that fade/slide in as they scroll into view.
 const SELECTOR = [
-  ".intro-grid > div > *",
+  ".hero-body > *",
   ".portrait",
   ".page-head-inner > *",
   ".sec-head",

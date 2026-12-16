@@ -7,38 +7,77 @@ import InterestList from "../components/InterestList";
 import RobotGrid from "../components/RobotGrid";
 import ProjectEntry from "../components/ProjectEntry";
 import { formatDate } from "../utils/format";
-import { profile, featuredProjects, videos, references, education } from "../data/profile";
+import { profile, featuredProjects, videos, references, education, researchInterests } from "../data/profile";
+
+function tilt(e) {
+  const box = e.currentTarget.querySelector(".portrait-img");
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  box.style.setProperty("--ry", `${x * 9}deg`);
+  box.style.setProperty("--rx", `${-y * 9}deg`);
+}
+function untilt(e) {
+  const box = e.currentTarget.querySelector(".portrait-img");
+  box.style.setProperty("--ry", "0deg");
+  box.style.setProperty("--rx", "0deg");
+}
 
 export default function Home() {
-  const [first, ...rest] = profile.name.split(" ");
+  const words = profile.name.split(" ");
   return (
     <div id="top">
-      <section className="intro">
-        <div className="container intro-grid">
-          <div>
-            <div className="eyebrow">Graduate researcher · Robot learning</div>
-            <h1>{first}<br />{rest.join(" ")}</h1>
-            <p className="intro-role">
-              {profile.status.title}
-              <span>{profile.status.org}</span>
-            </p>
-            <p className="intro-summary">{profile.summary}</p>
-            <p className="intro-seek">{profile.seekingPhd}</p>
-            <div className="intro-links">
-              <Link className="btn" to="/resume">View CV</Link>
-              <Link className="text-link" to="/research">Research</Link>
-              <GithubPicker className="text-link"><Github size={15} strokeWidth={1.5} />GitHub</GithubPicker>
-              <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} strokeWidth={1.5} />LinkedIn</a>
-              <a className="text-link" href={`mailto:${profile.email}`}><Mail size={15} strokeWidth={1.5} />Email</a>
-            </div>
+      <section className="hero">
+        <div className="container">
+          <div className="hero-top">
+            <span className="eyebrow">Graduate researcher · Robot learning</span>
+            <span className="eyebrow hero-loc">{profile.location}</span>
           </div>
 
-          <figure className="portrait">
-            <div className="portrait-img"><div className="portrait-clip"><img src={profile.photo} alt={profile.name} /></div></div>
-            <figcaption>{profile.location}</figcaption>
-          </figure>
+          <h1 className="hero-name" aria-label={profile.name}>
+            {words.map((w, i) => (
+              <span key={w}>
+                <span className="w" aria-hidden="true">
+                  <span style={{ animationDelay: `${0.15 + i * 0.13}s` }}>{w}</span>
+                </span>{" "}
+              </span>
+            ))}
+          </h1>
+
+          <div className="hero-grid">
+            <div className="hero-body">
+              <p className="hero-role">
+                {profile.status.title}
+                <span>{profile.status.org}</span>
+              </p>
+              <p className="hero-summary">{profile.summary}</p>
+              <p className="hero-seek"><i aria-hidden="true" />{profile.seekingPhd}</p>
+              <div className="hero-links">
+                <Link className="btn" to="/resume">View CV</Link>
+                <Link className="text-link" to="/research">Research</Link>
+                <GithubPicker className="text-link"><Github size={15} strokeWidth={1.5} />GitHub</GithubPicker>
+                <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} strokeWidth={1.5} />LinkedIn</a>
+                <a className="text-link" href={`mailto:${profile.email}`}><Mail size={15} strokeWidth={1.5} />Email</a>
+              </div>
+            </div>
+
+            <figure className="portrait" onMouseMove={tilt} onMouseLeave={untilt}>
+              <div className="portrait-img"><div className="portrait-clip"><img src={profile.photo} alt={profile.name} /></div></div>
+              <figcaption>{profile.location}</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((k) => (
+            <ul key={k}>
+              {researchInterests.map((r) => <li key={r.title}>{r.title}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       <Section eyebrow="Focus" title="Research interests">
         <InterestList />
