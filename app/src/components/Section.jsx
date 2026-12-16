@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
-export default function Section({ eyebrow, title, to, linkLabel, children }) {
+export default function Section({ icon: Icon, eyebrow, title, to, linkLabel, children }) {
   return (
     <section className="sec">
       <div className="container">
         <div className="sec-head">
           <div>
-            <div className="eyebrow">{eyebrow}</div>
+            <div className="eyebrow">{Icon && <Icon size={13} strokeWidth={1.5} />}{eyebrow}</div>
             <h2>{title}</h2>
           </div>
           {to && (

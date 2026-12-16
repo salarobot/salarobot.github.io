@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Github } from "lucide-react";
 import PageHead from "../components/PageHead";
 import ProjectEntry from "../components/ProjectEntry";
 import { useGithubRepos } from "../hooks/useGithubRepos";
@@ -28,6 +29,7 @@ export default function Projects() {
   return (
     <div>
       <PageHead
+        icon={Github}
         eyebrow="Projects"
         title="All projects"
         subtitle="Open-source repositories, listed live from GitHub."

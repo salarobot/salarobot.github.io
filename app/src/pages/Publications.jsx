@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { BookOpen, Users } from "lucide-react";
 import PageHead from "../components/PageHead";
 import Closing from "../components/Closing";
 import { publications, service } from "../data/profile";
@@ -47,6 +48,7 @@ export default function Publications() {
   return (
     <div>
       <PageHead
+        icon={BookOpen}
         eyebrow="Publications"
         title="Publications & talks"
         subtitle="Peer-reviewed papers, conference talks, and academic service."
@@ -103,7 +105,7 @@ export default function Publications() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow">Academic service</div>
+              <div className="eyebrow"><Users size={13} strokeWidth={1.5} />Academic service</div>
               <h2>Reviewing &amp; community</h2>
             </div>
           </div>

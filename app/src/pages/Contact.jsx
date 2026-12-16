@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Mail, Send, Share2, Github, Linkedin, Youtube, Copy, Check } from "lucide-react";
 import PageHead from "../components/PageHead";
 import GithubPicker from "../components/GithubPicker";
+import DiscordIcon from "../components/DiscordIcon";
 import { profile, socials } from "../data/profile";
 
 const topics = [
@@ -34,15 +36,15 @@ function CopyEmail({ className }) {
   const [copied, copy] = useCopy(profile.email);
   return (
     <button type="button" className={className} onClick={copy}>
-      {copied ? "Copied" : "Copy email"}
+      {copied ? <Check size={14} strokeWidth={1.5} /> : <Copy size={14} strokeWidth={1.5} />}{copied ? "Copied" : "Copy email"}
     </button>
   );
 }
 
-function Channel({ label, value, hint, href, onClick, children }) {
+function Channel({ icon: Icon, label, value, hint, href, onClick, children }) {
   const body = (
     <>
-      <span className="channel-label">{label}</span>
+      <span className="channel-label"><Icon size={16} strokeWidth={1.5} />{label}</span>
       <span className="channel-value">{value}</span>
       <span className="channel-hint">{hint}</span>
     </>
@@ -61,7 +63,7 @@ function Channel({ label, value, hint, href, onClick, children }) {
 function DiscordChannel() {
   const d = social("discord");
   const [copied, copy] = useCopy(d.value);
-  return <Channel label="Discord" value={d.value} hint={copied ? "Copied" : "Copy"} onClick={copy} />;
+  return <Channel icon={DiscordIcon} label="Discord" value={d.value} hint={copied ? "Copied" : "Copy"} onClick={copy} />;
 }
 
 export default function Contact() {
@@ -79,6 +81,7 @@ export default function Contact() {
   return (
     <div>
       <PageHead
+        icon={Mail}
         eyebrow="Contact"
         title="Get in touch"
         subtitle="Open to PhD opportunities and research collaboration in reinforcement learning, humanoids, and embodied AI."
@@ -96,7 +99,7 @@ export default function Contact() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow">Write to me</div>
+              <div className="eyebrow"><Send size={13} strokeWidth={1.5} />Write to me</div>
               <h2>Send a message</h2>
             </div>
           </div>
@@ -117,7 +120,7 @@ export default function Contact() {
               <textarea rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hi Salar, I'd like to talk about…" />
             </label>
             <div className="form-actions">
-              <a className="btn" href={mailto}>Open in email app</a>
+              <a className="btn" href={mailto}><Send size={15} strokeWidth={1.5} />Open in email app</a>
             </div>
             <p className="form-note">This opens your email app with everything filled in. Nothing is sent to a third party.</p>
           </div>
@@ -128,16 +131,16 @@ export default function Contact() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow">Elsewhere</div>
+              <div className="eyebrow"><Share2 size={13} strokeWidth={1.5} />Elsewhere</div>
               <h2>Other channels</h2>
             </div>
           </div>
           <div>
-            <Channel label="LinkedIn" value={linkedin.value} hint="Connect" href={linkedin.href} />
-            <Channel label="GitHub" value={profile.githubAccounts.map((u) => `@${u}`).join(" · ")} hint="Choose">
+            <Channel icon={Linkedin} label="LinkedIn" value={linkedin.value} hint="Connect" href={linkedin.href} />
+            <Channel icon={Github} label="GitHub" value={profile.githubAccounts.map((u) => `@${u}`).join(" · ")} hint="Choose">
               {(body) => <GithubPicker className="channel">{body}</GithubPicker>}
             </Channel>
-            <Channel label="YouTube" value={youtube.value} hint="Watch" href={youtube.href} />
+            <Channel icon={Youtube} label="YouTube" value={youtube.value} hint="Watch" href={youtube.href} />
             <DiscordChannel />
           </div>
         </div>

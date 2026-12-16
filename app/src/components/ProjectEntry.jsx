@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { formatDate } from "../utils/format";
 
 export default function ProjectEntry({ title, tagline, desc, tags = [], url, stars, updated }) {
@@ -15,7 +15,7 @@ export default function ProjectEntry({ title, tagline, desc, tags = [], url, sta
         {desc && <p className="entry-text">{desc}</p>}
         <div className="entry-meta">
           {tags.length > 0 && <span>{tags.join(", ")}</span>}
-          {stars > 0 && <span>★ {stars}</span>}
+          {stars > 0 && <span className="with-ico"><Star size={12} strokeWidth={1.5} />{stars}</span>}
           {updated && <span>Updated {formatDate(updated, { year: "numeric", month: "short" })}</span>}
         </div>
       </div>
