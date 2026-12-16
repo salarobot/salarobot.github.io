@@ -1,11 +1,11 @@
-import { FileText, ExternalLink, Download } from "lucide-react";
+import { ExternalLink, Download } from "lucide-react";
 import PageHead from "../components/PageHead";
 import { profile } from "../data/profile";
 
 export default function Resume() {
   return (
     <div>
-      <PageHead icon={FileText} eyebrow="Curriculum vitae" title={profile.name}>
+      <PageHead eyebrow="Curriculum vitae" title={profile.name}>
         <div className="head-actions">
           <a className="text-link" href={profile.cvPath} target="_blank" rel="noreferrer"><ExternalLink size={14} strokeWidth={1.5} />Open in new tab</a>
           <a className="text-link" href={profile.cvPath} download><Download size={14} strokeWidth={1.5} />Download PDF</a>

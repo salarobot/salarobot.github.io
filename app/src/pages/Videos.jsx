@@ -1,4 +1,3 @@
-import { Youtube } from "lucide-react";
 import PageHead from "../components/PageHead";
 import { formatDate } from "../utils/format";
 import { videos } from "../data/profile";
@@ -7,7 +6,6 @@ export default function Videos() {
   return (
     <div>
       <PageHead
-        icon={Youtube}
         eyebrow="Videos"
         title="Demos & recordings"
         subtitle="Research demonstrations from my YouTube channel, synced automatically."

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mail, Send, Share2, Github, Linkedin, Youtube, Copy, Check } from "lucide-react";
+import { Send, Github, Linkedin, Youtube, Copy, Check } from "lucide-react";
 import PageHead from "../components/PageHead";
 import GithubPicker from "../components/GithubPicker";
 import DiscordIcon from "../components/DiscordIcon";
@@ -81,7 +81,6 @@ export default function Contact() {
   return (
     <div>
       <PageHead
-        icon={Mail}
         eyebrow="Contact"
         title="Get in touch"
         subtitle="Open to PhD opportunities and research collaboration in reinforcement learning, humanoids, and embodied AI."
@@ -99,7 +98,7 @@ export default function Contact() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow"><Send size={13} strokeWidth={1.5} />Write to me</div>
+              <div className="eyebrow">Write to me</div>
               <h2>Send a message</h2>
             </div>
           </div>
@@ -131,7 +130,7 @@ export default function Contact() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow"><Share2 size={13} strokeWidth={1.5} />Elsewhere</div>
+              <div className="eyebrow">Elsewhere</div>
               <h2>Other channels</h2>
             </div>
           </div>

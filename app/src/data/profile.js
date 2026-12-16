@@ -7,7 +7,7 @@ export const profile = {
   githubAccounts: ["salarobot", "salarrobot"],
   linkedin: "https://www.linkedin.com/in/salar-mokhtari-laleh",
   cvPath: "/cv/Resume_Salar_Mokhtari_Laleh.pdf",
-  photo: "/images/photo.jpg",
+  photo: "/images/photo-1200.jpg",
   summary:
     "I am a Master's student in Electrical Engineering at National Taiwan Normal University (NTNU), where I am a member of the Educational Robotics Center (ERC) Lab. Under the supervision of Dr. Saeed Saeedvand, I research Reinforcement Learning and Deep Reinforcement Learning for humanoid robotics. Before that, I completed my B.Sc. in Computer Engineering at the University of Tabriz, where I also worked on industrial AI projects such as Automated Optical Inspection. I enjoy teaching, sharing knowledge, and building intelligent systems that interact with the real world.",
   seekingPhd: "Actively seeking PhD opportunities in Reinforcement Learning, humanoid robotics, and embodied AI.",

@@ -1,4 +1,3 @@
-import { FlaskConical, Compass, FolderGit2, Bot } from "lucide-react";
 import PageHead from "../components/PageHead";
 import Section from "../components/Section";
 import Closing from "../components/Closing";
@@ -11,18 +10,17 @@ export default function Research() {
   return (
     <div>
       <PageHead
-        icon={FlaskConical}
         eyebrow="Research"
         title="Where learning meets control"
         subtitle="Reinforcement learning for humanoid and mobile robots, from reward design to sim-to-real transfer and dual-arm manipulation."
         stats={[`${researchInterests.length} research areas`, `${featuredProjects.length} selected projects`, `${robots.length} robot platforms`]}
       />
 
-      <Section icon={Compass} eyebrow="Focus areas" title="Research interests">
+      <Section eyebrow="Focus areas" title="Research interests">
         <InterestList />
       </Section>
 
-      <Section icon={FolderGit2} eyebrow="Projects" title="Selected research projects">
+      <Section eyebrow="Projects" title="Selected research projects">
         <ul>
           {featuredProjects.map((p) => (
             <ProjectEntry
@@ -37,7 +35,7 @@ export default function Research() {
         </ul>
       </Section>
 
-      <Section icon={Bot} eyebrow="In the lab" title="Robot platforms">
+      <Section eyebrow="In the lab" title="Robot platforms">
         <RobotGrid />
       </Section>
 

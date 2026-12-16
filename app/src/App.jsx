@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import useReveal from "./hooks/useReveal";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -19,10 +20,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  useReveal();
   return (
     <>
       <ScrollToTop />
       <NavBar />
+      <main key={pathname} className="page">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/research" element={<Research />} />
@@ -34,6 +38,7 @@ export default function App() {
         <Route path="/videos" element={<Videos />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+      </main>
       <Footer />
     </>
   );

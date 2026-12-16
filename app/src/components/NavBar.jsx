@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { profile } from "../data/profile";
@@ -23,6 +23,24 @@ function NavItems() {
 export default function NavBar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const bar = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     setOpen(false);
@@ -36,7 +54,7 @@ export default function NavBar() {
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
       <div className="nav-inner">
         <NavLink to="/" className="brand">{profile.name}</NavLink>
 
@@ -54,6 +72,8 @@ export default function NavBar() {
           {open ? <X size={22} strokeWidth={1.6} /> : <Menu size={22} strokeWidth={1.6} />}
         </button>
       </div>
+
+      <div className="scroll-progress" ref={bar} aria-hidden="true" />
 
       <div className={`nav-mobile-panel ${open ? "open" : ""}`}>
         <nav className="nav-mobile-links" aria-label="Mobile">
