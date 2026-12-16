@@ -1,13 +1,9 @@
 import { useState } from "react";
-import { Github, X, FolderGit2, Clock } from "lucide-react";
+import { X } from "lucide-react";
 import { useGithubProfiles } from "../hooks/useGithubProfiles";
 import { profile } from "../data/profile";
 import Modal from "./Modal";
-
-function formatDate(iso) {
-  if (!iso) return "—";
-  return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-}
+import { formatDate } from "../utils/format";
 
 function GithubModal({ onClose }) {
   const { accounts, loading, error } = useGithubProfiles(profile.githubAccounts);
@@ -15,9 +11,9 @@ function GithubModal({ onClose }) {
   return (
     <Modal onClose={onClose}>
       <div className="modal-head">
-        <div className="modal-title"><Github size={17} strokeWidth={1.7} /> Choose a GitHub account</div>
+        <div className="modal-title">Choose a GitHub account</div>
         <button className="icon-btn" onClick={onClose} aria-label="Close">
-          <X size={16} strokeWidth={1.8} />
+          <X size={17} strokeWidth={1.6} />
         </button>
       </div>
 
@@ -31,8 +27,8 @@ function GithubModal({ onClose }) {
               <img className="gh-avatar" src={a.avatar} alt={a.username} />
               <div className="gh-account-meta">
                 <div className="gh-username">@{a.username}</div>
-                <div className="gh-stat"><FolderGit2 size={13} strokeWidth={1.6} /> {a.publicRepos} public projects</div>
-                <div className="gh-stat"><Clock size={13} strokeWidth={1.6} /> Last update {formatDate(a.lastProjectDate)}</div>
+                <div className="gh-stat">{a.publicRepos} public projects</div>
+                <div className="gh-stat">Last update {formatDate(a.lastProjectDate) || "—"}</div>
               </div>
             </a>
           ))}

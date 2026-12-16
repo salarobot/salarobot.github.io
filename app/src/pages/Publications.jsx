@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import PageHead from "../components/PageHead";
+import Closing from "../components/Closing";
 import { publications, service } from "../data/profile";
 
 const typeLabel = { paper: "Paper", talk: "Talk" };
@@ -45,33 +45,24 @@ export default function Publications() {
   );
 
   return (
-    <div className="pb-page">
-      <header className="pb-head">
-        <div className="container pb-head-inner">
-          <div className="pb-eyebrow">Publications</div>
-          <h1>Publications &amp; talks</h1>
-          <p className="pb-subtitle">Peer-reviewed papers, conference talks, and academic service.</p>
-          <div className="pb-rule" aria-hidden="true"><span /></div>
-          <div className="pb-summary">
-            <span>{plural(counts.paper, "paper")}</span>
-            <i aria-hidden="true" />
-            <span>{plural(counts.talk, "talk")}</span>
-            <i aria-hidden="true" />
-            <span>{plural(service.length, "service role")}</span>
-          </div>
-        </div>
-      </header>
+    <div>
+      <PageHead
+        eyebrow="Publications"
+        title="Publications & talks"
+        subtitle="Peer-reviewed papers, conference talks, and academic service."
+        stats={[plural(counts.paper, "paper"), plural(counts.talk, "talk"), plural(service.length, "service role")]}
+      />
 
-      <section className="pb-list-wrap">
-        <div className="container pb-narrow">
-          <nav className="pb-tabs" role="tablist" aria-label="Filter publications">
+      <section>
+        <div className="container narrow">
+          <nav className="tabs" role="tablist" aria-label="Filter publications">
             {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
                 role="tab"
                 aria-selected={filter === f.key}
-                className={`pb-tab ${filter === f.key ? "active" : ""}`}
+                className={`tab ${filter === f.key ? "active" : ""}`}
                 onClick={() => setFilter(f.key)}
               >
                 {f.label}<sup>{counts[f.key]}</sup>
@@ -108,17 +99,21 @@ export default function Publications() {
         </div>
       </section>
 
-      <section className="pb-service">
-        <div className="container pb-narrow">
-          <div className="pb-eyebrow">Academic service</div>
-          <h2 className="pb-h2">Reviewing &amp; community</h2>
-          <ul className="pb-service-list">
+      <section className="sec">
+        <div className="container narrow">
+          <div className="sec-head">
+            <div>
+              <div className="eyebrow">Academic service</div>
+              <h2>Reviewing &amp; community</h2>
+            </div>
+          </div>
+          <ul className="rows">
             {service.map((s) => {
               const [role, detail] = splitRole(s);
               return (
                 <li key={s}>
-                  <span className="pb-service-role">{role}</span>
-                  {detail && <span className="pb-service-detail">{detail}</span>}
+                  <span className="rows-key">{role}</span>
+                  {detail && <span className="rows-val">{detail}</span>}
                 </li>
               );
             })}
@@ -126,13 +121,7 @@ export default function Publications() {
         </div>
       </section>
 
-      <section className="pb-close">
-        <div className="container pb-narrow">
-          <div className="pb-orn" aria-hidden="true">❦</div>
-          <p>Interested in collaborating, or have a question about this work?</p>
-          <Link className="pb-link" to="/contact">Get in touch <ArrowRight size={14} strokeWidth={1.7} /></Link>
-        </div>
-      </section>
+      <Closing text="Interested in collaborating, or have a question about this work?" />
     </div>
   );
 }

@@ -1,29 +1,21 @@
-import { Github } from "lucide-react";
 import { profile, socials } from "../data/profile";
-import { socialIconMap } from "./icons";
 import GithubPicker from "./GithubPicker";
 
 export default function Footer() {
-  const iconLinks = socials.filter((s) => s.href);
+  const links = socials.filter((s) => s.href && s.key !== "email");
 
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
-        <span>© {new Date().getFullYear()} {profile.name}. Built with React.</span>
-        <div className="footer-socials">
-          <GithubPicker className="icon-btn">
-            <Github size={16} strokeWidth={1.6} />
-          </GithubPicker>
-          {iconLinks.map((s) => {
-            const Icon = socialIconMap[s.icon];
-            return (
-              <a key={s.key} className="icon-btn" href={s.href} target="_blank" rel="noreferrer" title={`${s.label} · ${s.value}`}>
-                <Icon size={16} strokeWidth={1.6} />
-              </a>
-            );
-          })}
+      <div className="container">
+        <div className="footer-links">
+          <GithubPicker>GitHub</GithubPicker>
+          {links.map((s) => (
+            <a key={s.key} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
+          ))}
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
         </div>
-        <a href="#top">Back to top ↑</a>
+        <div>© {new Date().getFullYear()} {profile.name}</div>
       </div>
     </footer>
   );

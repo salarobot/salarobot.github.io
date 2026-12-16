@@ -1,86 +1,45 @@
-import { BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map, FlaskConical } from "lucide-react";
-import ProjectCard from "../components/ProjectCard";
-import PageBanner from "../components/PageBanner";
+import PageHead from "../components/PageHead";
+import Section from "../components/Section";
+import Closing from "../components/Closing";
+import InterestList from "../components/InterestList";
+import RobotGrid from "../components/RobotGrid";
+import ProjectEntry from "../components/ProjectEntry";
 import { featuredProjects, researchInterests, robots } from "../data/profile";
-
-const interestIcons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
 export default function Research() {
   return (
     <div>
-      <section className="page-hero">
-        <PageBanner icon={FlaskConical} />
-        <div className="container">
-          <div className="section-kicker"><span className="dash" />Research</div>
-          <h1>Where learning meets control</h1>
-          <p>
-            I build reinforcement-learning systems for humanoid and mobile robots —
-            from reward design and curriculum learning to sim-to-real transfer and
-            dual-arm manipulation.
-          </p>
-          <div className="hero-stats" style={{ marginTop: 28, paddingTop: 20 }}>
-            <div className="stat">
-              <div className="num">{researchInterests.length}</div>
-              <div className="label">Research Areas</div>
-            </div>
-            <div className="stat">
-              <div className="num">{featuredProjects.length}</div>
-              <div className="label">Selected Projects</div>
-            </div>
-            <div className="stat">
-              <div className="num">{robots.length}</div>
-              <div className="label">Robot Platforms</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHead
+        eyebrow="Research"
+        title="Where learning meets control"
+        subtitle="Reinforcement learning for humanoid and mobile robots, from reward design to sim-to-real transfer and dual-arm manipulation."
+        stats={[`${researchInterests.length} research areas`, `${featuredProjects.length} selected projects`, `${robots.length} robot platforms`]}
+      />
 
-      <section>
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span className="dash" />Focus areas</div>
-              <h2 className="section-title">Research interests</h2>
-            </div>
-          </div>
-          <div className="grid-3">
-            {researchInterests.map((r, i) => {
-              const Icon = interestIcons[i % interestIcons.length];
-              return (
-                <div className="card interest-card" key={r.title}>
-                  <div className="icon-wrap"><Icon size={18} strokeWidth={1.6} /></div>
-                  <h4>{r.title}</h4>
-                  <p>{r.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <Section eyebrow="Focus areas" title="Research interests">
+        <InterestList />
+      </Section>
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <div className="section-kicker"><span className="dash" />Projects</div>
-              <h2 className="section-title">Selected research projects</h2>
-            </div>
-          </div>
-          <div className="grid-3">
-            {featuredProjects.map((p, i) => (
-              <ProjectCard
-                key={p.title}
-                title={p.title}
-                tagline={p.tagline}
-                desc={p.desc}
-                tags={p.tags}
-                seed={i}
-                url={p.slug ? `https://github.com/${p.owner}/${p.slug}` : `https://github.com/${p.owner}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section eyebrow="Projects" title="Selected research projects">
+        <ul>
+          {featuredProjects.map((p) => (
+            <ProjectEntry
+              key={p.title}
+              title={p.title}
+              tagline={p.tagline}
+              desc={p.desc}
+              tags={p.tags}
+              url={p.slug ? `https://github.com/${p.owner}/${p.slug}` : `https://github.com/${p.owner}`}
+            />
+          ))}
+        </ul>
+      </Section>
+
+      <Section eyebrow="In the lab" title="Robot platforms">
+        <RobotGrid />
+      </Section>
+
+      <Closing text="Interested in this work, or in collaborating?" />
     </div>
   );
 }

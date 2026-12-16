@@ -1,16 +1,24 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { profile } from "../data/profile";
-import Logo from "./Logo";
 
 const links = [
-  { to: "/", label: "Home", icon: HomeIcon },
-  { to: "/research", label: "Research", icon: FlaskConical },
-  { to: "/projects", label: "Projects", icon: FolderGit2 },
-  { to: "/publications", label: "Publications", icon: BookOpen },
-  { to: "/contact", label: "Contact", icon: Mail },
+  { to: "/", label: "Home" },
+  { to: "/research", label: "Research" },
+  { to: "/projects", label: "Projects" },
+  { to: "/publications", label: "Publications" },
+  { to: "/resume", label: "CV" },
+  { to: "/contact", label: "Contact" },
 ];
+
+function NavItems() {
+  return links.map((l) => (
+    <NavLink key={l.to} to={l.to} end={l.to === "/"}>
+      {l.label}
+    </NavLink>
+  ));
+}
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
@@ -30,31 +38,10 @@ export default function NavBar() {
   return (
     <header className="site-header">
       <div className="nav-inner">
-        <NavLink to="/" className="brand">
-          <span className="brand-mark">
-            <Logo size={19} strokeWidth={1.7} />
-          </span>
-          <span className="brand-text">
-            <div className="name">{profile.name}</div>
-            <div className="role">{profile.tagline}</div>
-          </span>
-        </NavLink>
+        <NavLink to="/" className="brand">{profile.name}</NavLink>
 
-        <nav className="nav-links">
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === "/"}
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              <l.icon size={14} strokeWidth={1.6} />
-              {l.label}
-            </NavLink>
-          ))}
-          <NavLink to="/resume" className="btn nav-cta">
-            <FileText size={14} strokeWidth={1.8} /> View CV
-          </NavLink>
+        <nav className="nav-links" aria-label="Main">
+          <NavItems />
         </nav>
 
         <button
@@ -64,26 +51,13 @@ export default function NavBar() {
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={22} strokeWidth={1.8} /> : <Menu size={22} strokeWidth={1.8} />}
+          {open ? <X size={22} strokeWidth={1.6} /> : <Menu size={22} strokeWidth={1.6} />}
         </button>
       </div>
 
       <div className={`nav-mobile-panel ${open ? "open" : ""}`}>
-        <nav className="nav-mobile-links">
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === "/"}
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              <l.icon size={18} strokeWidth={1.6} />
-              {l.label}
-            </NavLink>
-          ))}
-          <NavLink to="/resume" className="btn btn-primary" style={{ marginTop: 10 }}>
-            <FileText size={15} strokeWidth={1.8} /> View CV
-          </NavLink>
+        <nav className="nav-mobile-links" aria-label="Mobile">
+          <NavItems />
         </nav>
       </div>
     </header>
