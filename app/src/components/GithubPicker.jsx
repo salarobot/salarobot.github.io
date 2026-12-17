@@ -38,11 +38,11 @@ function GithubModal({ onClose }) {
   );
 }
 
-export default function GithubPicker({ children, className }) {
+export default function GithubPicker({ children, className, ...rest }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>
+      <button type="button" className={className} onClick={() => setOpen(true)} {...rest}>
         {children}
       </button>
       {open && <GithubModal onClose={() => setOpen(false)} />}

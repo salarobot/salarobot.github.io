@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X, Bot, Cpu } from "lucide-react";
 import Modal from "./Modal";
 
 export default function RobotCard({ name, image, note, detail, tags = [] }) {
@@ -11,8 +11,8 @@ export default function RobotCard({ name, image, note, detail, tags = [] }) {
         <div className="robot-photo">
           <img src={image} alt={name} />
         </div>
-        <h4 className="robot-name">{name}</h4>
-        <p className="robot-note">{note}</p>
+        <h4 className="robot-name with-ico"><span className="dot dot-sm"><Bot size={13} strokeWidth={1.6} /></span>{name}</h4>
+        <p className="robot-note with-ico"><Cpu size={13} strokeWidth={1.5} />{note}</p>
       </button>
 
       {open && (

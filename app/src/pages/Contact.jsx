@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, Github, Linkedin, Youtube, Copy, Check, Mail, PenLine, Share2 } from "lucide-react";
+import { Send, Github, Linkedin, Youtube, Copy, Check, Mail, PenLine, Share2, MapPin } from "lucide-react";
 import useCopy from "../hooks/useCopy";
 import PageHead from "../components/PageHead";
 import { SecHead } from "../components/Section";
@@ -76,11 +76,11 @@ export default function Contact() {
           <div className="head-actions">
             <CopyEmail className="btn btn-soft" />
           </div>
-          <p className="contact-place">{profile.status.org} · {profile.location}</p>
+          <p className="contact-place with-ico"><MapPin size={14} strokeWidth={1.5} />{profile.status.org} · {profile.location}</p>
         </div>
       </PageHead>
 
-      <section className="sec" style={{ paddingTop: 8 }}>
+      <section className="sec" style={{ paddingTop: 56 }}>
         <div className="container narrow">
           <SecHead icon={PenLine} eyebrow="Write to me" title="Send a message" />
 

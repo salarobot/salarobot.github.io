@@ -1,7 +1,7 @@
-import { BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map } from "lucide-react";
+import { BrainCircuit, PersonStanding, ShieldCheck, Hand, Boxes, Map } from "lucide-react";
 import { researchInterests } from "../data/profile";
 
-const icons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
+const icons = [BrainCircuit, PersonStanding, ShieldCheck, Hand, Boxes, Map];
 
 export default function InterestList() {
   return (

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Star, Clock } from "lucide-react";
+import { ArrowUpRight, Star, Clock, Tag } from "lucide-react";
 import ProjectCover from "./ProjectCover";
 import { formatDate } from "../utils/format";
 
@@ -19,7 +19,7 @@ export default function ProjectEntry({ title, tagline, desc, tags = [], url, sta
           {desc && <p className="proj-text">{desc}</p>}
           {tags.length > 0 && (
             <div className="proj-tags">
-              {tags.map((t) => <span key={t}>{t}</span>)}
+              {tags.map((t) => <span key={t} className="with-ico"><Tag size={11} strokeWidth={1.6} />{t}</span>)}
             </div>
           )}
           {updated && (

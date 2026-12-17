@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import {
-  Github, Linkedin, Mail, BrainCircuit, GraduationCap, FolderGit2, Bot, Youtube, Users,
-  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, Film,
+  BrainCircuit, GraduationCap, FolderGit2, Bot, Youtube, Users,
+  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, Film, UserCheck, Library, Award, MapPinned,
 } from "lucide-react";
-import GithubPicker from "../components/GithubPicker";
+import SocialRow from "../components/SocialRow";
 import Section from "../components/Section";
 import Closing from "../components/Closing";
 import InterestList from "../components/InterestList";
@@ -33,9 +33,8 @@ export default function Home() {
             <div className="intro-links">
               <Link className="btn" to="/resume"><FileText size={15} strokeWidth={1.6} />View CV</Link>
               <Link className="btn btn-soft" to="/research"><FlaskConical size={15} strokeWidth={1.6} />Research</Link>
-              <GithubPicker className="btn btn-soft"><Github size={15} strokeWidth={1.6} />GitHub</GithubPicker>
-              <a className="btn btn-soft" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} strokeWidth={1.6} />LinkedIn</a>
-              <a className="btn btn-soft" href={`mailto:${profile.email}`}><Mail size={15} strokeWidth={1.6} />Email</a>
+              <span className="intro-sep" aria-hidden="true" />
+              <SocialRow />
             </div>
           </div>
 
@@ -78,9 +77,12 @@ export default function Home() {
               <div className="entry-side"><span className="pill"><CalendarDays size={13} strokeWidth={1.6} />{e.date}</span></div>
               <div>
                 <h3 className="entry-title">{e.degree}</h3>
-                <div className="entry-org">{e.org}</div>
+                <div className="entry-org with-ico"><MapPinned size={15} strokeWidth={1.5} />{e.org}</div>
                 <ul className="entry-list">
-                  {e.details.map((d) => <li key={d}>{d}</li>)}
+                  {e.details.map((d) => {
+                    const Ic = /^supervisor/i.test(d) ? UserCheck : /coursework/i.test(d) ? Library : Award;
+                    return <li key={d}><span className="dot dot-sm"><Ic size={13} strokeWidth={1.6} /></span><span>{d}</span></li>;
+                  })}
                 </ul>
               </div>
             </li>
