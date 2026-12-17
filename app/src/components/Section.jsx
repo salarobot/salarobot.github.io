@@ -1,21 +1,30 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
-export default function Section({ icon: Icon, eyebrow, title, to, linkLabel, children }) {
+export function SecHead({ icon: Icon, eyebrow, title, to, linkLabel }) {
+  return (
+    <div className="sec-head">
+      <div className="sec-title">
+        {Icon && <span className="chip-ic"><Icon size={19} strokeWidth={1.5} /></span>}
+        <div>
+          <div className="eyebrow">{eyebrow}</div>
+          <h2>{title}</h2>
+        </div>
+      </div>
+      {to && (
+        <Link className="btn btn-soft btn-sm sec-link" to={to}>
+          {linkLabel} <ArrowUpRight size={14} strokeWidth={1.6} />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export default function Section({ children, ...head }) {
   return (
     <section className="sec">
       <div className="container">
-        <div className="sec-head">
-          <div>
-            <div className="eyebrow">{Icon && <Icon size={14} strokeWidth={1.5} />}{eyebrow}</div>
-            <h2>{title}</h2>
-          </div>
-          {to && (
-            <Link className="text-link sec-link" to={to}>
-              {linkLabel} <ArrowUpRight size={14} strokeWidth={1.5} />
-            </Link>
-          )}
-        </div>
+        <SecHead {...head} />
         {children}
       </div>
     </section>

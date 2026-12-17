@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Home as HomeIcon, FlaskConical, FolderGit2, BookOpen, FileText, Mail } from "lucide-react";
 import { profile } from "../data/profile";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/research", label: "Research" },
-  { to: "/projects", label: "Projects" },
-  { to: "/publications", label: "Publications" },
-  { to: "/resume", label: "CV" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", icon: HomeIcon },
+  { to: "/research", label: "Research", icon: FlaskConical },
+  { to: "/projects", label: "Projects", icon: FolderGit2 },
+  { to: "/publications", label: "Publications", icon: BookOpen },
+  { to: "/resume", label: "CV", icon: FileText },
+  { to: "/contact", label: "Contact", icon: Mail },
 ];
 
 function NavItems() {
   return links.map((l) => (
     <NavLink key={l.to} to={l.to} end={l.to === "/"}>
-      {l.label}
+      <l.icon size={15} strokeWidth={1.5} />{l.label}
     </NavLink>
   ));
 }

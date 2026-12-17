@@ -1,9 +1,13 @@
-import { Youtube, ArrowUpRight } from "lucide-react";
+import { Youtube, ArrowUpRight, Clapperboard } from "lucide-react";
 import PageHead from "../components/PageHead";
-import { formatDate } from "../utils/format";
+import { SecHead } from "../components/Section";
+import VideoCard from "../components/VideoCard";
 import { videos } from "../data/profile";
 
+const CHANNEL = "https://www.youtube.com/@salarmokhtariL";
+
 export default function Videos() {
+  const [latest, ...rest] = videos;
   return (
     <div>
       <PageHead
@@ -12,35 +16,40 @@ export default function Videos() {
         title="Demos & recordings"
         subtitle="Research demonstrations from my YouTube channel, synced automatically."
         stats={[`${videos.length} videos`]}
+        media={(
+          <div className="thumbs" aria-hidden="true">
+            {videos.slice(0, 3).map((v) => (
+              <div key={v.id}><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" /></div>
+            ))}
+          </div>
+        )}
       >
-        <div className="head-actions" style={{ marginTop: 22 }}>
-          <a className="text-link" href="https://www.youtube.com/@salarmokhtariL" target="_blank" rel="noreferrer">Visit the channel<ArrowUpRight size={14} strokeWidth={1.5} /></a>
+        <div className="head-actions">
+          <a className="btn" href={CHANNEL} target="_blank" rel="noreferrer">
+            <Youtube size={15} strokeWidth={1.6} />Visit the channel<ArrowUpRight size={14} strokeWidth={1.6} />
+          </a>
         </div>
       </PageHead>
 
-      <section>
-        <div className="container">
-          <div className="video-grid">
-            {videos.map((v) => (
-              <figure key={v.id} style={{ margin: 0 }}>
-                <div className="video-frame">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${v.id}`}
-                    title={v.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption>
-                  <div className="video-title">{v.title}</div>
-                  <div className="video-date">{formatDate(v.date)}</div>
-                </figcaption>
-              </figure>
-            ))}
+      {latest && (
+        <section className="sec">
+          <div className="container">
+            <SecHead icon={Clapperboard} eyebrow="Latest upload" title="Newest video" />
+            <VideoCard video={latest} featured />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {rest.length > 0 && (
+        <section className="sec">
+          <div className="container">
+            <SecHead icon={Youtube} eyebrow="Archive" title="More videos" />
+            <div className="video-grid">
+              {rest.map((v) => <VideoCard key={v.id} video={v} />)}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

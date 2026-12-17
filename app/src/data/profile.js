@@ -228,6 +228,7 @@ export const references = [
 export const featuredProjects = [
   {
     slug: "thormang3-deep-rl-locomotion",
+    cover: { image: "/images/thormang3.png" },
     owner: "salarrobot",
     title: "Humanoid Locomotion & Push Recovery",
     tagline: "Learning · Humanoid",
@@ -236,6 +237,7 @@ export const featuredProjects = [
   },
   {
     slug: "AMRN",
+    cover: { icon: "route" },
     owner: "salarrobot",
     title: "AMRN — Advanced Mobile Robot Navigation",
     tagline: "Autonomous Systems",
@@ -244,6 +246,7 @@ export const featuredProjects = [
   },
   {
     slug: "bayesian-localization-comparison",
+    cover: { icon: "crosshair" },
     owner: "salarrobot",
     title: "Bayesian Robot Localization Benchmark",
     tagline: "State Estimation",
@@ -252,6 +255,7 @@ export const featuredProjects = [
   },
   {
     slug: "DRCE",
+    cover: { icon: "network" },
     owner: "salarrobot",
     title: "DRCE — Dual-Robot Cooperative Exploration",
     tagline: "Multi-Robot Systems",
@@ -260,6 +264,7 @@ export const featuredProjects = [
   },
   {
     slug: "MuJoCo_humanoid-locomotion-benchmark",
+    cover: { icon: "chart" },
     owner: "salarrobot",
     title: "Reinforcement Learning Benchmarks",
     tagline: "Open-Source RL",
@@ -268,6 +273,7 @@ export const featuredProjects = [
   },
   {
     slug: null,
+    cover: { icon: "cpu" },
     owner: "salarrobot",
     title: "SML-Q1 Raptor — Quadruped Robot",
     tagline: "Hardware Build",

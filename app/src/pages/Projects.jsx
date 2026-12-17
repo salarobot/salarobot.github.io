@@ -3,9 +3,11 @@ import { FolderGit2, Search } from "lucide-react";
 import PageHead from "../components/PageHead";
 import ProjectEntry from "../components/ProjectEntry";
 import { useGithubRepos } from "../hooks/useGithubRepos";
-import { profile } from "../data/profile";
+import { profile, featuredProjects } from "../data/profile";
 
 const USERNAMES = profile.githubAccounts;
+const coverBySlug = Object.fromEntries(featuredProjects.filter((p) => p.slug).map((p) => [p.slug.toLowerCase(), p.cover]));
+const MEDIA_IMAGES = ["/images/thormang3.png", "/images/unitree-g1.png", "/images/diablo.png"];
 
 export default function Projects() {
   const { repos, loading, error } = useGithubRepos(USERNAMES);
@@ -45,10 +47,15 @@ export default function Projects() {
         title="All projects"
         subtitle="Open-source repositories, listed live from GitHub."
         stats={stats}
+        media={(
+          <div className="collage" aria-hidden="true">
+            {MEDIA_IMAGES.map((src) => <div key={src}><img src={src} alt="" loading="lazy" /></div>)}
+          </div>
+        )}
       />
 
       <section>
-        <div className="container narrow">
+        <div className="container">
           <nav className="tabs" aria-label="Filter by account">
             <button type="button" className={`tab ${owner === "all" ? "active" : ""}`} onClick={() => setOwner("all")}>
               All<sup>{repos.length}</sup>
@@ -94,7 +101,7 @@ export default function Projects() {
 
           {!loading && !error && (
             filtered.length ? (
-              <ul style={{ marginTop: 12 }}>
+              <ul className="proj-grid" style={{ marginTop: 24 }}>
                 {filtered.map((r) => (
                   <ProjectEntry
                     key={r.id}
@@ -105,6 +112,7 @@ export default function Projects() {
                     url={r.url}
                     stars={r.stars}
                     updated={r.updatedAt}
+                    cover={coverBySlug[r.name.toLowerCase()] || { icon: "code" }}
                   />
                 ))}
               </ul>

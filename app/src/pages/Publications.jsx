@@ -3,6 +3,7 @@ import {
   BookOpen, FileText, Mic, UserRound, Landmark, CalendarDays, Quote, Copy, Check, Award, Search,
 } from "lucide-react";
 import PageHead from "../components/PageHead";
+import { SecHead } from "../components/Section";
 import Closing from "../components/Closing";
 import useCopy from "../hooks/useCopy";
 import { publications, service } from "../data/profile";
@@ -154,19 +155,15 @@ export default function Publications() {
 
       <section className="sec">
         <div className="container narrow">
-          <div className="sec-head">
-            <div>
-              <div className="eyebrow"><Award size={14} strokeWidth={1.5} />Academic service</div>
-              <h2>Reviewing &amp; community</h2>
-            </div>
-          </div>
-          <ul className="rows">
+          <SecHead icon={Award} eyebrow="Academic service" title="Reviewing & community" />
+          <ul className="cards-3 cards-service">
             {service.map((s) => {
               const [role, detail] = splitRole(s);
               return (
-                <li key={s}>
-                  <span className="rows-key"><Award size={17} strokeWidth={1.5} />{role}</span>
-                  {detail && <span className="rows-val">{detail}</span>}
+                <li className="card" key={s}>
+                  <span className="chip-ic"><Award size={19} strokeWidth={1.5} /></span>
+                  <h3 className="card-title">{role}</h3>
+                  {detail && <p className="card-text">{detail}</p>}
                 </li>
               );
             })}

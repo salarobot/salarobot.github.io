@@ -5,12 +5,16 @@ import { useLocation } from "react-router-dom";
 const SELECTOR = [
   ".intro-grid > div > *",
   ".portrait",
-  ".page-head-inner > *",
+  ".page-copy > *",
+  ".page-media",
   ".sec-head",
-  ".rows li",
+  ".card",
   ".entry",
   ".robot",
-  ".video-grid figure",
+  ".proj",
+  ".person",
+  ".closing-card",
+  ".video",
   ".pb-entry",
   ".toolbar",
   ".search",
@@ -19,7 +23,6 @@ const SELECTOR = [
   ".form .field",
   ".form-actions",
   ".channel",
-  ".closing .container > *",
   ".resume-frame",
 ].join(",");
 

@@ -5,13 +5,14 @@ const icons = [BrainCircuit, Bot, ShieldCheck, Hand, Boxes, Map];
 
 export default function InterestList() {
   return (
-    <ul className="rows">
+    <ul className="cards-3">
       {researchInterests.map((r, i) => {
         const Icon = icons[i % icons.length];
         return (
-          <li key={r.title}>
-            <span className="rows-key"><Icon size={17} strokeWidth={1.5} />{r.title}</span>
-            <span className="rows-val">{r.desc}</span>
+          <li className="card" key={r.title}>
+            <span className="chip-ic"><Icon size={19} strokeWidth={1.5} /></span>
+            <h3 className="card-title">{r.title}</h3>
+            <p className="card-text">{r.desc}</p>
           </li>
         );
       })}

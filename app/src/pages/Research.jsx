@@ -23,7 +23,7 @@ export default function Research() {
       </Section>
 
       <Section icon={FolderGit2} eyebrow="Projects" title="Selected research projects">
-        <ul>
+        <ul className="proj-grid">
           {featuredProjects.map((p) => (
             <ProjectEntry
               key={p.title}
@@ -31,6 +31,7 @@ export default function Research() {
               tagline={p.tagline}
               desc={p.desc}
               tags={p.tags}
+              cover={p.cover}
               url={p.slug ? `https://github.com/${p.owner}/${p.slug}` : `https://github.com/${p.owner}`}
             />
           ))}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Send, Github, Linkedin, Youtube, Copy, Check, Mail, PenLine, Share2 } from "lucide-react";
 import useCopy from "../hooks/useCopy";
 import PageHead from "../components/PageHead";
+import { SecHead } from "../components/Section";
 import GithubPicker from "../components/GithubPicker";
 import DiscordIcon from "../components/DiscordIcon";
 import { profile, socials } from "../data/profile";
@@ -20,7 +21,7 @@ function CopyEmail({ className }) {
   const [copied, copy] = useCopy(profile.email);
   return (
     <button type="button" className={className} onClick={copy}>
-      {copied ? <Check size={14} strokeWidth={1.5} /> : <Copy size={14} strokeWidth={1.5} />}{copied ? "Copied" : "Copy email"}
+      {copied ? <Check size={15} strokeWidth={1.6} /> : <Copy size={15} strokeWidth={1.6} />}{copied ? "Copied" : "Copy email"}
     </button>
   );
 }
@@ -73,7 +74,7 @@ export default function Contact() {
         <div className="contact-mail">
           <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
           <div className="head-actions">
-            <CopyEmail className="text-link" />
+            <CopyEmail className="btn btn-soft" />
           </div>
           <p className="contact-place">{profile.status.org} · {profile.location}</p>
         </div>
@@ -81,12 +82,7 @@ export default function Contact() {
 
       <section className="sec" style={{ paddingTop: 8 }}>
         <div className="container narrow">
-          <div className="sec-head">
-            <div>
-              <div className="eyebrow"><PenLine size={14} strokeWidth={1.5} />Write to me</div>
-              <h2>Send a message</h2>
-            </div>
-          </div>
+          <SecHead icon={PenLine} eyebrow="Write to me" title="Send a message" />
 
           <div className="form">
             <label className="field">
@@ -104,7 +100,7 @@ export default function Contact() {
               <textarea rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Hi Salar, I'd like to talk about…" />
             </label>
             <div className="form-actions">
-              <a className="btn" href={mailto}><Send size={15} strokeWidth={1.5} />Open in email app</a>
+              <a className="btn" href={mailto}><Send size={15} strokeWidth={1.6} />Open in email app</a>
             </div>
             <p className="form-note">This opens your email app with everything filled in. Nothing is sent to a third party.</p>
           </div>
@@ -113,12 +109,7 @@ export default function Contact() {
 
       <section className="sec">
         <div className="container narrow">
-          <div className="sec-head">
-            <div>
-              <div className="eyebrow"><Share2 size={14} strokeWidth={1.5} />Elsewhere</div>
-              <h2>Other channels</h2>
-            </div>
-          </div>
+          <SecHead icon={Share2} eyebrow="Elsewhere" title="Other channels" />
           <div>
             <Channel icon={Linkedin} label="LinkedIn" value={linkedin.value} hint="Connect" href={linkedin.href} />
             <Channel icon={Github} label="GitHub" value={profile.githubAccounts.map((u) => `@${u}`).join(" · ")} hint="Choose">
