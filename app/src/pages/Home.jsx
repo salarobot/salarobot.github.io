@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   Github, Linkedin, Mail, BrainCircuit, GraduationCap, FolderGit2, Bot, Youtube, Users,
-  CalendarDays, FileText, FlaskConical, MapPin, Landmark,
+  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, Film,
 } from "lucide-react";
 import GithubPicker from "../components/GithubPicker";
 import Section from "../components/Section";
@@ -11,7 +11,7 @@ import RobotGrid from "../components/RobotGrid";
 import ProjectEntry from "../components/ProjectEntry";
 import VideoCard from "../components/VideoCard";
 import PersonCard from "../components/PersonCard";
-import { profile, featuredProjects, videos, references, education } from "../data/profile";
+import { profile, featuredProjects, videos, references, education, publications, robots } from "../data/profile";
 
 export default function Home() {
   const [first, ...rest] = profile.name.split(" ");
@@ -41,6 +41,27 @@ export default function Home() {
             <div className="portrait-img"><div className="portrait-clip"><img src={profile.photo} alt={profile.name} /></div></div>
             <figcaption><span className="pill pill-white"><MapPin size={13} strokeWidth={1.6} />{profile.location}</span></figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="facts">
+        <div className="container">
+          <ul className="facts-grid">
+            {[
+              { icon: BookOpen, n: publications.filter((p) => p.type === "paper").length, label: "Papers" },
+              { icon: FolderGit2, n: featuredProjects.length, label: "Research projects" },
+              { icon: Bot, n: robots.length, label: "Robot platforms" },
+              { icon: Film, n: videos.length, label: "Demo videos" },
+            ].map((f) => (
+              <li className="fact" key={f.label}>
+                <span className="chip-ic"><f.icon size={19} strokeWidth={1.5} /></span>
+                <div>
+                  <div className="fact-num">{f.n}</div>
+                  <div className="fact-label">{f.label}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

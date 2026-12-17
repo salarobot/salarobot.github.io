@@ -14,6 +14,7 @@ const SELECTOR = [
   ".proj",
   ".person",
   ".closing-card",
+  ".fact",
   ".video",
   ".pb-entry",
   ".toolbar",
