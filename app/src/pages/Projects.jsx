@@ -89,7 +89,18 @@ export default function Projects() {
             </div>
           )}
 
-          {loading && <div className="loading-row"><span className="spinner" /> Fetching repositories from GitHub…</div>}
+          {loading && (
+            <ul className="proj-grid" style={{ marginTop: 24 }} aria-busy="true" aria-label="Loading repositories">
+              {Array.from({ length: 6 }, (_, i) => (
+                <li className="proj skeleton" key={i}>
+                  <div className="proj-link">
+                    <div className="cover" />
+                    <div className="proj-body"><span className="sk sk-pill" /><span className="sk sk-title" /><span className="sk sk-line" /><span className="sk sk-line short" /></div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {error && (
             <div className="error-note">

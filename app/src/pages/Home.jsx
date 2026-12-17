@@ -11,10 +11,12 @@ import RobotGrid from "../components/RobotGrid";
 import ProjectEntry from "../components/ProjectEntry";
 import VideoCard from "../components/VideoCard";
 import PersonCard from "../components/PersonCard";
+import PubEntry from "../components/PubEntry";
 import { profile, featuredProjects, videos, references, education, publications, robots } from "../data/profile";
 
 export default function Home() {
   const [first, ...rest] = profile.name.split(" ");
+  const latestPub = publications.find((p) => p.featured) || publications[0];
   return (
     <div id="top">
       <section className="intro">
@@ -38,7 +40,7 @@ export default function Home() {
           </div>
 
           <figure className="portrait">
-            <div className="portrait-img"><div className="portrait-clip"><img src={profile.photo} alt={profile.name} /></div></div>
+            <div className="portrait-img"><div className="portrait-clip"><img src={profile.photo} alt={profile.name} fetchpriority="high" width="1200" height="1600" /></div></div>
             <figcaption><span className="pill pill-white"><MapPin size={13} strokeWidth={1.6} />{profile.location}</span></figcaption>
           </figure>
         </div>
@@ -85,6 +87,14 @@ export default function Home() {
           ))}
         </ul>
       </Section>
+
+      {latestPub && (
+        <Section icon={BookOpen} eyebrow="Latest" title="Publication" to="/publications" linkLabel="All publications">
+          <ol className="pb-list" style={{ marginTop: 0 }}>
+            <PubEntry p={latestPub} />
+          </ol>
+        </Section>
+      )}
 
       <Section icon={FolderGit2} eyebrow="Selected work" title="Research projects" to="/projects" linkLabel="All projects">
         <ul className="proj-grid">

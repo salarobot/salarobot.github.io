@@ -23,6 +23,15 @@ const titles = {
   "/videos": `Videos — ${SITE}`,
   "/contact": `Contact — ${SITE}`,
 };
+const descriptions = {
+  "/": "M.Sc. researcher in reinforcement learning, humanoid robotics and embodied AI at National Taiwan Normal University.",
+  "/research": "Research interests, selected projects and robot platforms: RL for humanoid and mobile robots, sim-to-real transfer and manipulation.",
+  "/projects": "Open-source robotics and machine-learning repositories, listed live from GitHub.",
+  "/publications": "Peer-reviewed papers, conference talks and academic service by Salar Mokhtari Laleh, with BibTeX citations.",
+  "/resume": "Curriculum vitae of Salar Mokhtari Laleh — view online or download the PDF.",
+  "/videos": "Research demonstrations and recordings: humanoid locomotion, mobile-robot navigation and Isaac Gym simulations.",
+  "/contact": "Get in touch about PhD opportunities and research collaboration in reinforcement learning and humanoid robotics.",
+};
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -36,7 +45,10 @@ export default function App() {
   const { pathname } = useLocation();
   useReveal();
   useEffect(() => {
-    document.title = titles[pathname.replace(/\/+$/, "") || "/"] || `Page not found — ${SITE}`;
+    const key = pathname.replace(/\/+$/, "") || "/";
+    document.title = titles[key] || `Page not found — ${SITE}`;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && descriptions[key]) meta.setAttribute("content", descriptions[key]);
   }, [pathname]);
   return (
     <>

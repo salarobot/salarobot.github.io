@@ -12,8 +12,8 @@
 
   --ink: #151a24;
   --ink-soft: #465063;
-  --muted: #6a7488;
-  --muted-soft: #8d96a8;
+  --muted: #626d82;
+  --muted-soft: #707a8f;
 
   --navy: #1f3a5f;
   --navy-dark: #12263f;
@@ -315,7 +315,7 @@ svg { display: block; flex-shrink: 0; }
   border-radius: var(--r-xl);
   box-shadow: var(--shadow);
 }
-.portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.4s var(--ease); }
+.portrait img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.4s var(--ease); }
 .portrait:hover img { transform: scale(1.03); }
 .portrait figcaption { margin-top: 16px; display: flex; justify-content: center; }
 
@@ -489,6 +489,15 @@ svg { display: block; flex-shrink: 0; }
 .toolbar .search { flex: 1 1 280px; margin: 0; max-width: 440px; }
 .sort { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 13.5px; }
 .sort span { margin-right: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-soft); }
+
+/* ---------- Skeletons ---------- */
+.skeleton .cover { background: linear-gradient(135deg, #eef2f8, #e3e9f3); }
+.skeleton .cover::before { display: none; }
+.sk { display: block; height: 12px; margin-top: 12px; background: linear-gradient(90deg, #eef2f8 25%, #e1e8f2 50%, #eef2f8 75%); background-size: 200% 100%; border-radius: 999px; animation: shimmer 1.4s linear infinite; }
+.sk-pill { width: 92px; height: 22px; margin-top: 0; }
+.sk-title { width: 70%; height: 20px; margin-top: 18px; border-radius: 8px; }
+.sk-line.short { width: 55%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
 
 /* ---------- Status ---------- */
 .loading-row { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 48px 0; font-style: italic; color: var(--muted); }
