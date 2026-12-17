@@ -634,7 +634,11 @@ a.channel:hover .channel-hint, button.channel:hover .channel-hint { color: var(-
 .gh-account-list { display: flex; flex-direction: column; gap: 10px; }
 .gh-account-card { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r); transition: border-color 0.3s var(--ease), background 0.3s var(--ease); }
 .gh-account-card:hover { border-color: var(--border-strong); background: var(--tint); }
-.gh-avatar { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.gh-avatar-wrap { position: relative; flex-shrink: 0; width: 56px; height: 56px; margin-top: 6px; }
+.gh-avatar { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid var(--border-strong); object-fit: cover; }
+.is-crowned .gh-avatar { border: 2.5px solid #e0b13c; box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.28), 0 8px 18px -8px rgba(185, 133, 26, 0.7); }
+.gh-crown { position: absolute; left: 50%; top: -19px; width: 40px; height: auto; transform: translateX(-50%) rotate(-6deg); filter: drop-shadow(0 3px 3px rgba(120, 80, 10, 0.35)); pointer-events: none; }
+.is-crowned { background: linear-gradient(135deg, #fffaf0, #fff); border-color: rgba(224, 177, 60, 0.55); }
 .gh-account-meta { min-width: 0; }
 .gh-username { font-weight: 600; font-size: 16.5px; color: var(--navy-dark); }
 .gh-stat { margin-top: 2px; font-family: var(--sans); font-size: 13px; color: var(--muted); }

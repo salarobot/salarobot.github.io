@@ -3,7 +3,11 @@ import { X } from "lucide-react";
 import { useGithubProfiles } from "../hooks/useGithubProfiles";
 import { profile } from "../data/profile";
 import Modal from "./Modal";
+import CrownIcon from "./CrownIcon";
 import { formatDate } from "../utils/format";
+
+// The main account wears the crown.
+const CROWNED = "salarobot";
 
 function GithubModal({ onClose }) {
   const { accounts, loading, error } = useGithubProfiles(profile.githubAccounts);
@@ -23,8 +27,11 @@ function GithubModal({ onClose }) {
       {!loading && !error && (
         <div className="gh-account-list">
           {accounts.map((a) => (
-            <a key={a.username} className="gh-account-card" href={a.url} target="_blank" rel="noreferrer">
-              <img className="gh-avatar" src={a.avatar} alt={a.username} />
+            <a key={a.username} className={`gh-account-card${a.username === CROWNED ? " is-crowned" : ""}`} href={a.url} target="_blank" rel="noreferrer">
+              <span className="gh-avatar-wrap">
+                <img className="gh-avatar" src={a.avatar} alt={a.username} />
+                {a.username === CROWNED && <CrownIcon className="gh-crown" />}
+              </span>
               <div className="gh-account-meta">
                 <div className="gh-username">@{a.username}</div>
                 <div className="gh-stat">{a.publicRepos} public projects</div>
