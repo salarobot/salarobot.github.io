@@ -8,7 +8,7 @@ import Section from "../components/Section";
 import Closing from "../components/Closing";
 import InterestList from "../components/InterestList";
 import RobotGrid from "../components/RobotGrid";
-import ProjectEntry from "../components/ProjectEntry";
+import FeaturedProjects from "../components/FeaturedProjects";
 import VideoCard from "../components/VideoCard";
 import PersonCard from "../components/PersonCard";
 import PubEntry from "../components/PubEntry";
@@ -112,19 +112,7 @@ export default function Home() {
       )}
 
       <Section icon={FolderGit2} eyebrow="Selected work" title="Research projects" to="/projects" linkLabel="All projects">
-        <ul className="proj-grid">
-          {featuredProjects.slice(0, 3).map((p) => (
-            <ProjectEntry
-              key={p.title}
-              title={p.title}
-              tagline={p.tagline}
-              desc={p.desc}
-              tags={p.tags}
-              cover={p.cover}
-              url={p.slug ? `https://github.com/${p.owner}/${p.slug}` : `https://github.com/${p.owner}`}
-            />
-          ))}
-        </ul>
+        <FeaturedProjects limit={3} />
       </Section>
 
       <Section icon={Bot} eyebrow="In the lab" title="Robot platforms">

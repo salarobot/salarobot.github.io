@@ -11,6 +11,8 @@ const MEDIA_IMAGES = ["/images/thormang3.png", "/images/unitree-g1.png", "/image
 
 export default function Projects() {
   const { repos, loading, error } = useGithubRepos(USERNAMES);
+  // Highest star count across every repo (not just the filtered view).
+  const topStars = repos ? Math.max(0, ...repos.map((r) => r.stars)) : 0;
   const [owner, setOwner] = useState("all");
   const [lang, setLang] = useState(null);
   const [q, setQ] = useState("");
@@ -122,6 +124,7 @@ export default function Projects() {
                     tags={[r.language, ...r.topics].filter(Boolean).slice(0, 4)}
                     url={r.url}
                     stars={r.stars}
+                    gold={topStars > 0 && r.stars === topStars}
                     updated={r.updatedAt}
                     cover={coverBySlug[r.name.toLowerCase()] || { icon: "code" }}
                   />

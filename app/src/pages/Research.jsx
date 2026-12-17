@@ -4,7 +4,7 @@ import Section from "../components/Section";
 import Closing from "../components/Closing";
 import InterestList from "../components/InterestList";
 import RobotGrid from "../components/RobotGrid";
-import ProjectEntry from "../components/ProjectEntry";
+import FeaturedProjects from "../components/FeaturedProjects";
 import { featuredProjects, researchInterests, robots } from "../data/profile";
 
 export default function Research() {
@@ -23,19 +23,7 @@ export default function Research() {
       </Section>
 
       <Section icon={FolderGit2} eyebrow="Projects" title="Selected research projects">
-        <ul className="proj-grid">
-          {featuredProjects.map((p) => (
-            <ProjectEntry
-              key={p.title}
-              title={p.title}
-              tagline={p.tagline}
-              desc={p.desc}
-              tags={p.tags}
-              cover={p.cover}
-              url={p.slug ? `https://github.com/${p.owner}/${p.slug}` : `https://github.com/${p.owner}`}
-            />
-          ))}
-        </ul>
+        <FeaturedProjects />
       </Section>
 
       <Section icon={Bot} eyebrow="In the lab" title="Robot platforms">

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Star, Clock, Tag, X, Github, Maximize2 } from "lucide-react";
+import { ArrowUpRight, Star, Clock, Tag, X, Github, Maximize2, Trophy } from "lucide-react";
 import Modal from "./Modal";
 import ProjectCover from "./ProjectCover";
 import { formatDate } from "../utils/format";
@@ -17,15 +17,16 @@ function isProfileLink(url) {
   try { return new URL(url).pathname.split("/").filter(Boolean).length < 2; } catch { return false; }
 }
 
-export default function ProjectEntry({ title, tagline, desc, tags = [], url, stars, updated, cover }) {
+export default function ProjectEntry({ title, tagline, desc, tags = [], url, stars, updated, cover, gold = false }) {
   const [open, setOpen] = useState(false);
   const short = excerpt(desc);
   const updatedLabel = updated && formatDate(updated, { year: "numeric", month: "short" });
 
   return (
-    <li className="proj">
+    <li className={`proj${gold ? " is-gold" : ""}`}>
       <button type="button" className="proj-link" onClick={() => setOpen(true)} aria-haspopup="dialog">
         <ProjectCover cover={cover} seed={title} />
+        {gold && <span className="gold-ribbon"><Trophy size={13} strokeWidth={1.8} />Most starred</span>}
         <div className="proj-body">
           <div className="proj-top">
             <span className="pill">{tagline}</span>
@@ -47,9 +48,10 @@ export default function ProjectEntry({ title, tagline, desc, tags = [], url, sta
 
       {open && (
         <Modal onClose={() => setOpen(false)} maxWidth={640}>
-          <div className="proj-modal">
+          <div className={`proj-modal${gold ? " is-gold" : ""}`}>
             <button type="button" className="icon-btn proj-modal-close" onClick={() => setOpen(false)} aria-label="Close"><X size={17} strokeWidth={1.6} /></button>
             <ProjectCover cover={cover} seed={title} />
+            {gold && <span className="gold-ribbon"><Trophy size={13} strokeWidth={1.8} />Most starred</span>}
             <div className="proj-modal-body">
               <div className="proj-top">
                 <span className="pill">{tagline}</span>
