@@ -550,6 +550,28 @@ svg { display: block; flex-shrink: 0; }
 .closing-card .btn { color: var(--navy-dark); background: #fff; border-color: #fff; }
 .closing-card .btn:hover { background: var(--tint-2); border-color: var(--tint-2); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6); }
 
+/* ---------- News (home) ---------- */
+.news { position: relative; display: flex; flex-direction: column; gap: 6px; max-width: 860px; }
+.news::before { content: ""; position: absolute; left: 19px; top: 24px; bottom: 24px; width: 1px; background: var(--border-strong); }
+.news-item { position: relative; display: flex; align-items: flex-start; gap: 18px; padding: 8px 0; }
+.news-item .dot { cursor: default; background: #fff; border: 1px solid var(--border-strong); }
+.news-item .dot:hover { color: var(--navy); background: #fff; box-shadow: none; }
+.news-date { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); padding-top: 2px; }
+.news-text { margin-top: 3px; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+
+/* ---------- Skills (home) ---------- */
+.skill-head { display: flex; align-items: center; gap: 12px; }
+.skill-head .card-title { margin-top: 0; font-size: 17px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.chips span { padding: 4px 12px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--navy); background: var(--tint); border: 1px solid var(--border); border-radius: 999px; }
+
+/* ---------- Availability pill ---------- */
+.portrait figcaption { flex-wrap: wrap; gap: 8px; }
+.pill-open { color: var(--navy-dark); }
+.live-dot { position: relative; width: 8px; height: 8px; background: #2f9e6f; border-radius: 50%; }
+.live-dot::after { content: ""; position: absolute; inset: 0; background: #2f9e6f; border-radius: 50%; animation: live-pulse 2.2s ease-out infinite; }
+@keyframes live-pulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.8); opacity: 0; } }
+
 /* ---------- Facts strip (home) ---------- */
 .facts { padding-top: 44px; }
 .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -668,7 +690,7 @@ a.channel:hover .channel-hint, button.channel:hover .channel-hint { color: var(-
 .pb-entry-venue em { color: var(--ink-soft); }
 .pb-entry-lead.with-ico, .pb-entry-venue.with-ico { display: flex; align-items: flex-start; }
 .pb-entry-lead.with-ico svg, .pb-entry-venue.with-ico svg { margin-top: 5px; }
-.pb-actions { margin-top: 16px; }
+.pb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .mini-link { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--navy); background: var(--tint-2); border-radius: 999px; transition: color 0.3s var(--ease), background 0.3s var(--ease); }
 .mini-link:hover { color: var(--navy-dark); background: #dfe7f2; }
 .cite { margin-top: 14px; padding: 18px 20px; background: var(--tint); border-radius: var(--r); }

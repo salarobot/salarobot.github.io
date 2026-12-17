@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, GraduationCap, FolderGit2, Bot, Youtube, Users,
-  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, Film, UserCheck, Library, Award, MapPinned,
+  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, Film, UserCheck, Library, Award, MapPinned, Newspaper, Wrench,
 } from "lucide-react";
 import SocialRow from "../components/SocialRow";
 import Section from "../components/Section";
@@ -12,6 +12,8 @@ import ProjectEntry from "../components/ProjectEntry";
 import VideoCard from "../components/VideoCard";
 import PersonCard from "../components/PersonCard";
 import PubEntry from "../components/PubEntry";
+import NewsList from "../components/NewsList";
+import SkillGroups from "../components/SkillGroups";
 import { profile, featuredProjects, videos, references, education, publications, robots } from "../data/profile";
 
 export default function Home() {
@@ -40,7 +42,10 @@ export default function Home() {
 
           <figure className="portrait">
             <div className="portrait-img"><div className="portrait-clip"><img src={profile.photo} alt={profile.name} fetchpriority="high" width="1200" height="1600" /></div></div>
-            <figcaption><span className="pill pill-white"><MapPin size={13} strokeWidth={1.6} />{profile.location}</span></figcaption>
+            <figcaption>
+              <span className="pill pill-white"><MapPin size={13} strokeWidth={1.6} />{profile.location}</span>
+              <span className="pill pill-white pill-open"><span className="live-dot" aria-hidden="true" />Open to PhD positions</span>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -66,6 +71,10 @@ export default function Home() {
         </div>
       </section>
 
+      <Section icon={Newspaper} eyebrow="Recent" title="News">
+        <NewsList />
+      </Section>
+
       <Section icon={BrainCircuit} eyebrow="Focus" title="Research interests">
         <InterestList />
       </Section>
@@ -88,6 +97,10 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section icon={Wrench} eyebrow="Toolbox" title="Skills & tools">
+        <SkillGroups />
       </Section>
 
       {latestPub && (

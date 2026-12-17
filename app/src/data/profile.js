@@ -7,6 +7,10 @@ export const profile = {
   githubAccounts: ["salarobot", "salarrobot"],
   linkedin: "https://www.linkedin.com/in/salar-mokhtari-laleh",
   cvPath: "/cv/Resume_Salar_Mokhtari_Laleh.pdf",
+  // Optional profile links — each icon appears in the social row as soon as a URL is set.
+  scholar: "",       // e.g. "https://scholar.google.com/citations?user=…"
+  orcid: "",         // e.g. "https://orcid.org/0000-0000-0000-0000"
+  researchgate: "",  // e.g. "https://www.researchgate.net/profile/…"
   photo: "/images/photo-1200.jpg",
   summary:
     "I am a Master's student in Electrical Engineering at National Taiwan Normal University (NTNU), where I am a member of the Educational Robotics Center (ERC) Lab. Under the supervision of Dr. Saeed Saeedvand, I research Reinforcement Learning and Deep Reinforcement Learning for humanoid robotics. Before that, I completed my B.Sc. in Computer Engineering at the University of Tabriz, where I also worked on industrial AI projects such as Automated Optical Inspection. I enjoy teaching, sharing knowledge, and building intelligent systems that interact with the real world.",
@@ -280,4 +284,21 @@ export const featuredProjects = [
     desc: "Quadruped robot project involving CAD, URDF modeling, Raspberry Pi Pico 2, and MG90D servos.",
     tags: ["CAD", "URDF", "Embedded"],
   },
+];
+
+// Chips drawn from the skills listed on the CV (grouped for the home page).
+export const skillGroups = [
+  { icon: "code", label: "Programming", chips: ["Python", "C / C++", "Java", "NumPy", "Pandas"] },
+  { icon: "layers", label: "ML & deep learning", chips: ["PyTorch", "TensorFlow / Keras", "Hugging Face", "scikit-learn", "OpenCV"] },
+  { icon: "gamepad", label: "Reinforcement learning", chips: ["PPO", "SAC", "Q-learning", "SARSA", "Stable-Baselines3", "Gymnasium"] },
+  { icon: "cog", label: "Robotics & simulation", chips: ["MuJoCo", "Isaac Gym", "Isaac Sim", "Isaac Lab", "URDF / MJCF"] },
+  { icon: "compass", label: "Navigation", chips: ["SLAM", "LiDAR", "A* / Theta*", "EKF / UKF", "Particle filter"] },
+  { icon: "wrench", label: "Tools", chips: ["Git", "Linux", "Conda", "CUDA", "TensorBoard", "LaTeX"] },
+];
+
+// Short dated updates for the home page. The newest videos are added automatically.
+export const news = [
+  { date: "2026-09", icon: "teaching", text: "Started as Teaching Assistant for SLAM at National Taiwan Normal University." },
+  { date: "2026", icon: "paper", text: "Paper on curriculum-based dual-arm object reorientation accepted at ICIDST 2026." },
+  { date: "2025-01", icon: "lab", text: "Joined the Educational Robotics Center (ERC) Lab as a graduate researcher." },
 ];

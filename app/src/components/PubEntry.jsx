@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
-import { FileText, Mic, UserRound, Landmark, CalendarDays, Quote, Copy, Check } from "lucide-react";
+import { FileText, Mic, UserRound, Landmark, CalendarDays, Quote, Copy, Check, Github, Link2, Presentation } from "lucide-react";
 import useCopy from "../hooks/useCopy";
 import { parseMeta, toBibtex } from "../utils/publications";
+
+const linkIcons = { pdf: FileText, code: Github, doi: Link2, slides: Presentation };
 
 const typeMeta = {
   paper: { label: "Paper", icon: FileText },
@@ -34,6 +36,10 @@ export default function PubEntry({ p }) {
           <button type="button" className="mini-link" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
             <Quote size={13} strokeWidth={1.5} />{open ? "Hide citation" : "Cite"}
           </button>
+          {(p.links || []).map((l) => {
+            const LinkIcon = linkIcons[l.type] || Link2;
+            return <a key={l.href} className="mini-link" href={l.href} target="_blank" rel="noreferrer"><LinkIcon size={13} strokeWidth={1.5} />{l.label}</a>;
+          })}
         </div>
 
         {open && (
