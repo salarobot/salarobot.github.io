@@ -1,7 +1,6 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import useReveal from "./hooks/useReveal";
-import Ambient from "./components/Ambient";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -25,7 +24,6 @@ export default function App() {
   useReveal();
   return (
     <>
-      <Ambient />
       <ScrollToTop />
       <NavBar />
       <main key={pathname} className="page">
