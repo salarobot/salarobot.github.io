@@ -4,7 +4,7 @@ import Modal from "./Modal";
 import ProjectCover from "./ProjectCover";
 import { formatDate } from "../utils/format";
 
-const WORD_LIMIT = 50;
+const WORD_LIMIT = 20;
 
 // First `limit` words of a text; `cut` tells whether anything was left out.
 function excerpt(text = "", limit = WORD_LIMIT) {
