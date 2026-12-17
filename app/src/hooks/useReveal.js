@@ -12,6 +12,8 @@ const SELECTOR = [
   ".robot",
   ".video-grid figure",
   ".pb-entry",
+  ".toolbar",
+  ".search",
   ".tabs",
   ".filters",
   ".form .field",

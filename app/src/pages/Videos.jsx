@@ -1,3 +1,4 @@
+import { Youtube, ArrowUpRight } from "lucide-react";
 import PageHead from "../components/PageHead";
 import { formatDate } from "../utils/format";
 import { videos } from "../data/profile";
@@ -6,13 +7,14 @@ export default function Videos() {
   return (
     <div>
       <PageHead
+        icon={Youtube}
         eyebrow="Videos"
         title="Demos & recordings"
         subtitle="Research demonstrations from my YouTube channel, synced automatically."
         stats={[`${videos.length} videos`]}
       >
         <div className="head-actions" style={{ marginTop: 22 }}>
-          <a className="text-link" href="https://www.youtube.com/@salarmokhtariL" target="_blank" rel="noreferrer">Visit the channel</a>
+          <a className="text-link" href="https://www.youtube.com/@salarmokhtariL" target="_blank" rel="noreferrer">Visit the channel<ArrowUpRight size={14} strokeWidth={1.5} /></a>
         </div>
       </PageHead>
 

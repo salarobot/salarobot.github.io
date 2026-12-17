@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { Send, Github, Linkedin, Youtube, Copy, Check } from "lucide-react";
+import { useState } from "react";
+import { Send, Github, Linkedin, Youtube, Copy, Check, Mail, PenLine, Share2 } from "lucide-react";
+import useCopy from "../hooks/useCopy";
 import PageHead from "../components/PageHead";
 import GithubPicker from "../components/GithubPicker";
 import DiscordIcon from "../components/DiscordIcon";
@@ -14,23 +15,6 @@ const topics = [
 ];
 
 const social = (key) => socials.find((s) => s.key === key);
-
-function useCopy(text) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef();
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // clipboard unavailable; no-op
-    }
-  };
-  return [copied, copy];
-}
 
 function CopyEmail({ className }) {
   const [copied, copy] = useCopy(profile.email);
@@ -81,6 +65,7 @@ export default function Contact() {
   return (
     <div>
       <PageHead
+        icon={Mail}
         eyebrow="Contact"
         title="Get in touch"
         subtitle="Open to PhD opportunities and research collaboration in reinforcement learning, humanoids, and embodied AI."
@@ -98,7 +83,7 @@ export default function Contact() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow">Write to me</div>
+              <div className="eyebrow"><PenLine size={14} strokeWidth={1.5} />Write to me</div>
               <h2>Send a message</h2>
             </div>
           </div>
@@ -130,7 +115,7 @@ export default function Contact() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow">Elsewhere</div>
+              <div className="eyebrow"><Share2 size={14} strokeWidth={1.5} />Elsewhere</div>
               <h2>Other channels</h2>
             </div>
           </div>

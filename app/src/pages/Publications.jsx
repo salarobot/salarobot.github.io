@@ -1,9 +1,16 @@
 import { useMemo, useState } from "react";
+import {
+  BookOpen, FileText, Mic, UserRound, Landmark, CalendarDays, Quote, Copy, Check, Award, Search,
+} from "lucide-react";
 import PageHead from "../components/PageHead";
 import Closing from "../components/Closing";
+import useCopy from "../hooks/useCopy";
 import { publications, service } from "../data/profile";
 
-const typeLabel = { paper: "Paper", talk: "Talk" };
+const typeMeta = {
+  paper: { label: "Paper", icon: FileText },
+  talk: { label: "Talk", icon: Mic },
+};
 
 const filters = [
   { key: "all", label: "All" },
@@ -26,10 +33,68 @@ function splitRole(text) {
   return [text.slice(0, i), text.slice(i + 2)];
 }
 
+// BibTeX built only from the fields shown on this page.
+function toBibtex(p) {
+  const { lead, venue, date } = parseMeta(p.meta);
+  const firstWord = p.title.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).find((w) => w.length > 3) || "work";
+  const key = `mokhtarilaleh${p.year}${firstWord}`;
+  const author = "Mokhtari Laleh, Salar";
+  const rows = [["author", author], ["title", p.title]];
+  if (p.type === "talk") {
+    rows.push(["year", p.year], ["note", [lead, date].filter(Boolean).join(", ")]);
+    return `@misc{${key},\n${rows.map(([k, v]) => `  ${k} = {${v}}`).join(",\n")}\n}`;
+  }
+  rows.push(["booktitle", venue], ["year", p.year]);
+  if (String(p.badge).toLowerCase() === "accepted") rows.push(["note", "Accepted"]);
+  return `@inproceedings{${key},\n${rows.map(([k, v]) => `  ${k} = {${v}}`).join(",\n")}\n}`;
+}
+
+function PubEntry({ p }) {
+  const [open, setOpen] = useState(false);
+  const bib = useMemo(() => toBibtex(p), [p]);
+  const [copied, copy] = useCopy(bib);
+  const { lead, venue, date } = parseMeta(p.meta);
+  const { label, icon: TypeIcon } = typeMeta[p.type] || typeMeta.paper;
+  const showBadge = p.badge && p.badge.toLowerCase() !== label.toLowerCase();
+
+  return (
+    <li className={`pb-entry ${p.featured ? "pb-entry-featured" : ""}`}>
+      <div className="pb-entry-year">{p.year}</div>
+      <div className="pb-entry-body">
+        <div className="pb-entry-tags">
+          <span className="with-ico"><TypeIcon size={13} strokeWidth={1.5} />{label}</span>
+          {showBadge && <span className={`pb-status pb-status-${String(p.badge).toLowerCase()}`}>{p.badge}</span>}
+          {p.featured && <span className="pb-latest">Latest</span>}
+        </div>
+        <h2 className="pb-entry-title">{p.title}</h2>
+        <div className="pb-entry-lead with-ico"><UserRound size={14} strokeWidth={1.5} />{lead}</div>
+        {venue && <div className="pb-entry-venue with-ico"><Landmark size={14} strokeWidth={1.5} /><em>{venue}</em></div>}
+        {date && <div className="pb-entry-venue with-ico"><CalendarDays size={14} strokeWidth={1.5} />{date}</div>}
+
+        <div className="pb-actions">
+          <button type="button" className="mini-link" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            <Quote size={13} strokeWidth={1.5} />{open ? "Hide citation" : "Cite"}
+          </button>
+        </div>
+
+        {open && (
+          <div className="cite">
+            <pre>{bib}</pre>
+            <button type="button" className="mini-link" onClick={copy}>
+              {copied ? <Check size={13} strokeWidth={1.5} /> : <Copy size={13} strokeWidth={1.5} />}{copied ? "Copied" : "Copy BibTeX"}
+            </button>
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export default function Publications() {
   const [filter, setFilter] = useState("all");
+  const [q, setQ] = useState("");
 
   const counts = useMemo(() => ({
     all: publications.length,
@@ -37,16 +102,18 @@ export default function Publications() {
     talk: publications.filter((p) => p.type === "talk").length,
   }), []);
 
-  const visible = useMemo(
-    () => publications
+  const visible = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return publications
       .filter((p) => filter === "all" || p.type === filter)
-      .sort((a, b) => Number(b.year) - Number(a.year)),
-    [filter],
-  );
+      .filter((p) => !needle || `${p.title} ${p.meta}`.toLowerCase().includes(needle))
+      .sort((a, b) => Number(b.year) - Number(a.year));
+  }, [filter, q]);
 
   return (
     <div>
       <PageHead
+        icon={BookOpen}
         eyebrow="Publications"
         title="Publications & talks"
         subtitle="Peer-reviewed papers, conference talks, and academic service."
@@ -70,32 +137,18 @@ export default function Publications() {
             ))}
           </nav>
 
-          <ol className="pb-list">
-            {visible.map((p) => {
-              const { lead, venue, date } = parseMeta(p.meta);
-              return (
-                <li className={`pb-entry ${p.featured ? "pb-entry-featured" : ""}`} key={p.title}>
-                  <div className="pb-entry-year">{p.year}</div>
-                  <div className="pb-entry-body">
-                    <div className="pb-entry-tags">
-                      <span>{typeLabel[p.type] || "Paper"}</span>
-                      {p.badge && p.badge.toLowerCase() !== (typeLabel[p.type] || "").toLowerCase() && <span className={`pb-status pb-status-${String(p.badge).toLowerCase()}`}>{p.badge}</span>}
-                      {p.featured && <span className="pb-latest">Latest</span>}
-                    </div>
-                    <h2 className="pb-entry-title">{p.title}</h2>
-                    <div className="pb-entry-lead">{lead}</div>
-                    {(venue || date) && (
-                      <div className="pb-entry-venue">
-                        {venue && <em>{venue}</em>}
-                        {venue && date && <span className="pb-sep">·</span>}
-                        {date && <span>{date}</span>}
-                      </div>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <label className="search">
+            <Search size={15} strokeWidth={1.5} />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles and venues" aria-label="Search publications" />
+          </label>
+
+          {visible.length ? (
+            <ol className="pb-list">
+              {visible.map((p) => <PubEntry key={p.title} p={p} />)}
+            </ol>
+          ) : (
+            <p className="empty-note">No publications match your search.</p>
+          )}
         </div>
       </section>
 
@@ -103,7 +156,7 @@ export default function Publications() {
         <div className="container narrow">
           <div className="sec-head">
             <div>
-              <div className="eyebrow">Academic service</div>
+              <div className="eyebrow"><Award size={14} strokeWidth={1.5} />Academic service</div>
               <h2>Reviewing &amp; community</h2>
             </div>
           </div>
@@ -112,7 +165,7 @@ export default function Publications() {
               const [role, detail] = splitRole(s);
               return (
                 <li key={s}>
-                  <span className="rows-key">{role}</span>
+                  <span className="rows-key"><Award size={17} strokeWidth={1.5} />{role}</span>
                   {detail && <span className="rows-val">{detail}</span>}
                 </li>
               );

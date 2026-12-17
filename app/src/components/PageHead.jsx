@@ -1,8 +1,8 @@
-export default function PageHead({ eyebrow, title, subtitle, stats = [], children }) {
+export default function PageHead({ icon: Icon, eyebrow, title, subtitle, stats = [], children }) {
   return (
     <header className="page-head">
       <div className="container page-head-inner">
-        <div className="eyebrow">{eyebrow}</div>
+        <div className="eyebrow">{Icon && <Icon size={14} strokeWidth={1.5} />}{eyebrow}</div>
         <h1>{title}</h1>
         {subtitle && <p className="page-sub">{subtitle}</p>}
         <div className="rule" aria-hidden="true"><span /></div>

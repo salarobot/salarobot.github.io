@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { FolderGit2, Search } from "lucide-react";
 import PageHead from "../components/PageHead";
 import ProjectEntry from "../components/ProjectEntry";
 import { useGithubRepos } from "../hooks/useGithubRepos";
@@ -10,6 +11,8 @@ export default function Projects() {
   const { repos, loading, error } = useGithubRepos(USERNAMES);
   const [owner, setOwner] = useState("all");
   const [lang, setLang] = useState(null);
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState("recent");
 
   const languages = useMemo(
     () => Array.from(new Set(repos.map((r) => r.language).filter(Boolean))).sort(),
@@ -17,9 +20,18 @@ export default function Projects() {
   );
   const totalStars = useMemo(() => repos.reduce((sum, r) => sum + (r.stars || 0), 0), [repos]);
 
-  const filtered = repos.filter(
-    (r) => (owner === "all" || r.owner === owner) && (!lang || r.language === lang),
-  );
+  const filtered = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const list = repos.filter(
+      (r) =>
+        (owner === "all" || r.owner === owner) &&
+        (!lang || r.language === lang) &&
+        (!needle || `${r.name} ${r.description || ""} ${r.language || ""} ${r.topics.join(" ")}`.toLowerCase().includes(needle)),
+    );
+    return sort === "stars"
+      ? [...list].sort((a, b) => (b.stars || 0) - (a.stars || 0) || new Date(b.updatedAt) - new Date(a.updatedAt))
+      : list; // repos arrive sorted by most recently pushed
+  }, [repos, owner, lang, q, sort]);
 
   const stats = !loading && !error
     ? [`${repos.length} repositories`, `${totalStars} stars`, `${languages.length} languages`]
@@ -28,6 +40,7 @@ export default function Projects() {
   return (
     <div>
       <PageHead
+        icon={FolderGit2}
         eyebrow="Projects"
         title="All projects"
         subtitle="Open-source repositories, listed live from GitHub."
@@ -46,6 +59,18 @@ export default function Projects() {
               </button>
             ))}
           </nav>
+
+          <div className="toolbar">
+            <label className="search">
+              <Search size={15} strokeWidth={1.5} />
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search repositories" aria-label="Search repositories" />
+            </label>
+            <div className="sort" role="group" aria-label="Sort repositories">
+              <span>Sort</span>
+              <button type="button" className={`filter ${sort === "recent" ? "active" : ""}`} onClick={() => setSort("recent")}>Recent</button>
+              <button type="button" className={`filter ${sort === "stars" ? "active" : ""}`} onClick={() => setSort("stars")}>Stars</button>
+            </div>
+          </div>
 
           {languages.length > 0 && (
             <div className="filters" aria-label="Filter by language">
@@ -84,7 +109,7 @@ export default function Projects() {
                 ))}
               </ul>
             ) : (
-              <p className="empty-note">No repositories match this filter.</p>
+              <p className="empty-note">No repositories match your search.</p>
             )
           )}
         </div>
