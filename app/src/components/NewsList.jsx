@@ -8,7 +8,7 @@ const icons = { paper: Award, video: Film, teaching: GraduationCap, lab: FlaskCo
 const label = (d) => (d.length > 4 ? formatDate(`${d.slice(0, 7)}-15`, { year: "numeric", month: "short" }) : d);
 const key = (d) => (d.length > 4 ? d.slice(0, 7) : `${d}-00`);
 
-export default function NewsList({ limit = 5 }) {
+export default function NewsList({ limit = 3 }) {
   const items = [
     ...videos.slice(0, 2).map((v) => ({ date: v.date, icon: "video", text: `New video: ${v.title}` })),
     ...news,
