@@ -4,9 +4,9 @@ import { formatDate } from "../utils/format";
 
 const icons = { paper: Award, video: Film, teaching: GraduationCap, lab: FlaskConical };
 
-// "2026-09" -> "Sep 2026", "2026" -> "2026"; sort key pads missing months.
+// "2026-09" -> "Sep 2026", "2026" -> "2026"; a year-only date sorts as that year's last month.
 const label = (d) => (d.length > 4 ? formatDate(`${d.slice(0, 7)}-15`, { year: "numeric", month: "short" }) : d);
-const key = (d) => (d.length > 4 ? d.slice(0, 7) : `${d}-00`);
+const key = (d) => (d.length > 4 ? d.slice(0, 7) : `${d}-12`);
 
 export default function NewsList({ limit = 3 }) {
   const items = [

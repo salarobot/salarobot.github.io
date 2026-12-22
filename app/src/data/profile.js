@@ -88,6 +88,7 @@ export const education = [
     date: "2025 – Present",
     details: [
       "Supervisor: Dr. Saeed Saeedvand",
+      "Thesis: A Novel DRL Algorithm for Humanoid Push",
       "Selected coursework: Reinforcement Learning, Deep Learning, Generative AI, Machine Learning, SLAM, and Evolutionary Computation.",
     ],
   },

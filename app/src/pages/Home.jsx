@@ -75,7 +75,7 @@ export default function Home() {
                 <div className="entry-org with-ico"><MapPinned size={15} strokeWidth={1.5} />{e.org}</div>
                 <ul className="entry-list">
                   {e.details.map((d) => {
-                    const Ic = /^supervisor/i.test(d) ? UserCheck : /coursework/i.test(d) ? Library : Award;
+                    const Ic = /^supervisor/i.test(d) ? UserCheck : /coursework/i.test(d) ? Library : /^thesis/i.test(d) ? BookOpen : Award;
                     return <li key={d}><span className="dot dot-sm"><Ic size={13} strokeWidth={1.6} /></span><span>{d}</span></li>;
                   })}
                 </ul>
