@@ -360,6 +360,7 @@ svg { display: block; flex-shrink: 0; }
   box-shadow: var(--shadow-sm);
 }
 .entry-side { align-self: start; }
+.uni-logo { display: block; width: 96px; height: 96px; margin-top: 18px; }
 .entry-title { font-size: 21px; line-height: 1.35; color: var(--ink); }
 .entry-org { margin-top: 4px; font-style: italic; font-size: 16px; color: var(--muted); }
 .entry-org svg { flex-shrink: 0; }
