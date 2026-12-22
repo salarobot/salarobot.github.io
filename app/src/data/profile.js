@@ -84,7 +84,6 @@ export const robots = [
 export const education = [
   {
     degree: "M.Sc. in Electrical Engineering",
-    logo: "/images/logos/ntnu.svg",
     org: "National Taiwan Normal University, Taipei, Taiwan",
     date: "2025 – Present",
     details: [
@@ -95,7 +94,6 @@ export const education = [
   },
   {
     degree: "B.Sc. in Computer Engineering",
-    logo: "/images/logos/tabriz.svg",
     org: "University of Tabriz, Faculty of Electrical and Computer Engineering, Tabriz, Iran",
     date: "2018 – 2023",
     details: [

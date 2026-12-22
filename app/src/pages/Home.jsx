@@ -69,10 +69,7 @@ export default function Home() {
         <ul className="stack">
           {education.map((e) => (
             <li className="entry" key={e.degree}>
-              <div className="entry-side">
-                <span className="pill"><CalendarDays size={13} strokeWidth={1.6} />{e.date}</span>
-                {e.logo && <img className="uni-logo" src={e.logo} alt="" width="96" height="96" loading="lazy" />}
-              </div>
+              <div className="entry-side"><span className="pill"><CalendarDays size={13} strokeWidth={1.6} />{e.date}</span></div>
               <div>
                 <h3 className="entry-title">{e.degree}</h3>
                 <div className="entry-org with-ico"><MapPinned size={15} strokeWidth={1.5} />{e.org}</div>
