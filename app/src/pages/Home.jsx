@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   BrainCircuit, GraduationCap, FolderGit2, Bot, Youtube, Users,
-  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, Film, UserCheck, Library, Award, MapPinned, Newspaper, Wrench,
+  CalendarDays, FileText, FlaskConical, MapPin, Landmark, BookOpen, UserCheck, Library, Award, MapPinned, Newspaper, Wrench,
 } from "lucide-react";
 import SocialRow from "../components/SocialRow";
 import Section from "../components/Section";
@@ -12,9 +12,10 @@ import FeaturedProjects from "../components/FeaturedProjects";
 import VideoCard from "../components/VideoCard";
 import PersonCard from "../components/PersonCard";
 import PubEntry from "../components/PubEntry";
+import FactsGrid from "../components/FactsGrid";
 import NewsList from "../components/NewsList";
 import SkillGroups from "../components/SkillGroups";
-import { profile, featuredProjects, videos, references, education, publications, robots } from "../data/profile";
+import { profile, videos, references, education, publications } from "../data/profile";
 
 export default function Home() {
   const [first, ...rest] = profile.name.split(" ");
@@ -52,22 +53,7 @@ export default function Home() {
 
       <section className="facts">
         <div className="container">
-          <ul className="facts-grid">
-            {[
-              { icon: BookOpen, n: publications.filter((p) => p.type === "paper").length, label: "Papers" },
-              { icon: FolderGit2, n: featuredProjects.length, label: "Research projects" },
-              { icon: Bot, n: robots.length, label: "Robot platforms" },
-              { icon: Film, n: videos.length, label: "Demo videos" },
-            ].map((f) => (
-              <li className="fact" key={f.label}>
-                <span className="chip-ic"><f.icon size={19} strokeWidth={1.5} /></span>
-                <div>
-                  <div className="fact-num">{f.n}</div>
-                  <div className="fact-label">{f.label}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <FactsGrid />
         </div>
       </section>
 
