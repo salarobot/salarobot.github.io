@@ -25,14 +25,12 @@ export default function Home() {
       <section className="intro">
         <div className="container intro-grid">
           <div>
-            <span className="kicker"><GraduationCap size={14} strokeWidth={1.6} />Graduate researcher · Robot learning</span>
             <h1>{first}<br />{rest.join(" ")}</h1>
             <p className="intro-role">
               {profile.status.title}
               <span className="with-ico"><Landmark size={15} strokeWidth={1.5} />{profile.status.org}</span>
             </p>
             <p className="intro-summary">{profile.summary}</p>
-            <p className="intro-seek">{profile.seekingPhd}</p>
             <div className="intro-links">
               <Link className="btn" to="/resume"><FileText size={15} strokeWidth={1.6} />View CV</Link>
               <Link className="btn btn-soft" to="/research"><FlaskConical size={15} strokeWidth={1.6} />Research</Link>
